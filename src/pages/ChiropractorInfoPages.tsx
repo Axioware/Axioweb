@@ -113,7 +113,7 @@ function PageIntro({
         <h1 className="mx-auto mb-5 max-w-4xl font-display text-4xl font-bold md:text-5xl">{title}</h1>
         <p className="mx-auto mb-8 max-w-3xl leading-relaxed text-white/75">{description}</p>
         <Button asChild size="xl" className="bg-[#FFB703] text-[#102A43] hover:bg-[#E6A500]">
-          <Link to={bookingHref}>Book a free demo <ArrowRight className="ml-2 h-5 w-5" /></Link>
+          <Link to={bookingHref}>Book a consultation <ArrowRight className="ml-2 h-5 w-5" /></Link>
         </Button>
       </div>
     </section>
@@ -374,7 +374,7 @@ export function ChiropractorFAQ() {
       />
       <PageIntro
         eyebrow="Frequently asked questions"
-        title="Answers before your demo."
+        title="Answers before your consultation."
         description="Understand what Remi can handle, what your clinic controls, and what we confirm before setup."
       />
       <section className="section-padding bg-background">

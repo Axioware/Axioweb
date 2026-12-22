@@ -1,5 +1,5 @@
 import { useEffect, useRef, lazy, Suspense } from "react";
-import { Routes, Route, useLocation } from "react-router-dom";
+import { Routes, Route, useLocation, Navigate } from "react-router-dom";
 import { AnimatePresence } from "framer-motion";
 import PageTransition from "./PageTransition";
 import PageLoader from "./PageLoader";
@@ -24,10 +24,11 @@ import CaseStudyDetail from "@/pages/CaseStudyDetail";
 import DentalClinics from "@/pages/DentalClinics";
 import ChiropractorClinics from "@/pages/ChiropractorClinics";
 import BookDemo from "@/pages/BookDemo";
+import FollowUpsAndReminders from "@/pages/FollowUpsAndReminders";
+import HowItWorks from "@/pages/HowItWorks";
 import {
   ChiropractorFAQ,
   ChiropractorFeatures,
-  ChiropractorHowItWorks,
   ChiropractorPricing,
 } from "@/pages/ChiropractorInfoPages";
 import { trackAnalyticsEvent } from "@/lib/analytics";
@@ -86,7 +87,7 @@ export default function AnimatedRoutes() {
       if (!(anchor instanceof HTMLAnchorElement)) return;
 
       const destination = new URL(anchor.href, window.location.origin);
-      if (destination.pathname !== "/book-demo") return;
+      if (!["/book-demo", "/book-consultation"].includes(destination.pathname)) return;
 
       trackAnalyticsEvent("booking_click", {
         page_path: window.location.pathname,
@@ -110,9 +111,11 @@ export default function AnimatedRoutes() {
           }
         />
         <Route path="/features" element={<PageTransition><ChiropractorFeatures /></PageTransition>} />
-        <Route path="/how-it-works" element={<PageTransition><ChiropractorHowItWorks /></PageTransition>} />
+        <Route path="/how-it-works" element={<PageTransition><HowItWorks /></PageTransition>} />
+        <Route path="/follow-ups-and-reminders" element={<PageTransition><FollowUpsAndReminders /></PageTransition>} />
         <Route path="/pricing" element={<PageTransition><ChiropractorPricing /></PageTransition>} />
         <Route path="/faq" element={<PageTransition><ChiropractorFAQ /></PageTransition>} />
+        <Route path="/book-consultation" element={<Navigate to={`/book-demo${location.search}`} replace />} />
         <Route path="/book-demo" element={<PageTransition><BookDemo /></PageTransition>} />
         <Route
           path="/about"

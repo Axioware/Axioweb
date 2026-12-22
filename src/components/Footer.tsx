@@ -5,28 +5,18 @@ import logoWhite from "@/assets/axioware-logo-white.webp";
 
 const footerGroups = [
   {
-    title: "Services",
+    title: "Explore",
     links: [
-      { label: "AI Receptionist", href: "/ai-receptionist-for-chiropractors" },
-      { label: "Features", href: "/features" },
+      { label: "Chiropractors", href: "/ai-receptionist-for-chiropractors" },
+      { label: "Follow-Ups and Reminders", href: "/follow-ups-and-reminders" },
       { label: "How It Works", href: "/how-it-works" },
     ],
   },
   {
-    title: "Resources",
+    title: "Contact",
     links: [
-      { label: "Blog", href: "/blog" },
-      { label: "FAQ", href: "/faq" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Hear a Sample Call", href: "/#sample-calls" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { label: "Our Story", href: "/about" },
       { label: "Contact", href: "/contact" },
-      { label: "Book a Demo", href: "/book-demo" },
+      { label: "Book a Consultation", href: "/book-demo" },
     ],
   },
   {
@@ -34,7 +24,6 @@ const footerGroups = [
     links: [
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
-      { label: "Data Security", href: "/privacy" },
     ],
   },
 ];
@@ -75,7 +64,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mb-5 leading-relaxed text-background/70">
-              Practical call handling and follow-up systems for chiropractic clinics and service businesses.
+              AI receptionists for appointment-based businesses.
             </p>
             <p className="mb-5 text-sm text-background/60">Powered by Axioware</p>
             <div className="flex items-center gap-3">

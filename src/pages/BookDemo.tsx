@@ -8,27 +8,32 @@ const FALLBACK_CALENDAR_URL =
 
 export default function BookDemo() {
   const location = useLocation();
+  const params = new URLSearchParams(location.search);
   const calendarUrl = new URL(import.meta.env.VITE_BOOKING_CALENDAR_URL || FALLBACK_CALENDAR_URL);
-  new URLSearchParams(location.search).forEach((value, key) => calendarUrl.searchParams.set(key, value));
+  params.forEach((value, key) => calendarUrl.searchParams.set(key, value));
 
   return (
     <Layout>
       <SEO
-        title="Book a Chiropractic Receptionist Demo"
-        description="Choose a time to discuss how Remi can help your chiropractic clinic answer calls and handle appointment requests."
+        title="Book an AI Receptionist Consultation"
+        description="Choose a time to discuss your call flow, appointment process, follow-ups, and the outcome you want for your business."
+        keywords="ai receptionist, ai phone receptionist, ai answering service, ai appointment setter, ai voice agent"
         canonical="/book-demo"
       />
       <section className="bg-primary py-12 text-white md:py-14">
         <div className="container-custom text-center">
           <CalendarDays className="mx-auto mb-4 h-8 w-8 text-primary-light" aria-hidden="true" />
           <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-primary-light">
-            Book a demo
+            Book a consultation
           </p>
           <h1 className="mx-auto mb-4 max-w-3xl font-display text-4xl font-bold md:text-5xl">
             Choose a time to talk with us.
           </h1>
           <p className="mx-auto max-w-2xl text-white/75">
-            Pick an available time to discuss your clinic’s calls, scheduling, and setup.
+            Pick an available time to discuss your calls, scheduling, follow-ups, and setup.
+          </p>
+          <p className="mx-auto mt-3 max-w-2xl text-sm text-white/70">
+            20 minutes, no obligation. Reminders are included.
           </p>
         </div>
       </section>
@@ -36,7 +41,7 @@ export default function BookDemo() {
         <div className="mx-auto w-full max-w-[1300px] px-4 sm:px-6 lg:px-8">
           <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-card">
             <iframe
-              title="Choose a time for your chiropractic receptionist demo"
+              title="Choose a time for your AI receptionist consultation"
               src={calendarUrl.toString()}
               className="h-[720px] w-full border-0 md:h-[760px]"
               loading="lazy"
