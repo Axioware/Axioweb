@@ -1,9 +1,9 @@
+import { lazy, Suspense, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CalendarCheck,
   CheckCircle2,
-  Headphones,
   Instagram,
   MessageCircle,
   Phone,
@@ -15,12 +15,24 @@ import {
 } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
+import ElisVoiceDemo from "@/components/ElisVoiceDemo";
 import SEO, { generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
-import IPhoneMockup from "@/components/IPhoneMockup";
+import { HeroIntegrationStrip, PracticeIntegrationsSection } from "@/components/PracticeIntegrations";
+import RevenueLossSection from "@/components/RevenueLossSection";
+import FeaturedCaseStudy from "@/components/case-studies/FeaturedCaseStudy";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { alignLifeCaseStudy } from "@/data/homepageCaseStudy";
 import { useBookCallHref } from "@/lib/booking";
+import { elisDemoSectionId } from "@/lib/elisDemo";
+
+// Set VITE_PUBLISH_ALIGNLIFE_CONVERSATIONS=false to withdraw the showcase from a build.
+const publishAlignLifeConversations = import.meta.env.VITE_PUBLISH_ALIGNLIFE_CONVERSATIONS !== "false";
+const AlignLifeConversations =
+  !import.meta.env.SSR && publishAlignLifeConversations
+    ? lazy(() => import("@/components/case-studies/AlignLifeConversations"))
+    : null;
 
 const lifecycle = [
   {
@@ -50,66 +62,120 @@ const lifecycle = [
   },
 ];
 
-const sampleCalls = [
-  {
-    title: "Appointment request",
-    transcript: [
-      ["Customer", "Hi, do you have anything available Tuesday afternoon?"],
-      ["Receptionist", "Yes, I can help with that. Are you a new or existing customer?"],
-      ["Customer", "I'm new."],
-      ["Receptionist", "I can collect a few details and show you the next available appointment."],
-    ],
-  },
-  {
-    title: "Missed call",
-    transcript: [
-      ["Customer", "Sorry, I missed your call. Can I book an appointment?"],
-      ["Receptionist", "Of course. What day usually works for you?"],
-      ["Customer", "Thursday morning."],
-      ["Receptionist", "I'll check the available time and send the booking details by text."],
-    ],
-  },
-  {
-    title: "After-hours message",
-    transcript: [
-      ["Customer", "I'm hoping to move my appointment."],
-      ["Receptionist", "I can help start that request. What is your name and preferred new time?"],
-      ["Customer", "Alex, Friday afternoon."],
-      ["Receptionist", "Thank you. I will record that request and send the confirmed option next."],
-    ],
-  },
-];
-
 const faqs = [
   {
-    question: "Is this a chatbot?",
+    question: "Will callers know they're speaking to AI?",
     answer:
-      "It is more than a chatbot. The receptionist takes calls, handles messages, books into your approved calendar workflow, sends reminders, follows up, and hands over to staff when a person is needed.",
+      "The receptionist uses a natural, conversational voice. It can introduce itself as an AI receptionist, with appropriate disclosure and communication tailored to your business.",
   },
   {
-    question: "Can it answer every call?",
+    question: "Can I keep my existing business phone number?",
     answer:
-      "It can cover calls during busy periods and outside opening hours according to the call flow we configure. We confirm exactly which situations it handles and when a person should take over.",
+      "Yes, in most cases. We can configure call forwarding or integrate with your existing phone system without requiring you to change your business number.",
   },
   {
-    question: "Does it replace my front desk?",
+    question: "Can the AI answer calls only when my reception is unavailable?",
     answer:
-      "No. It is designed to handle routine enquiries and capture clear next steps so your team can focus on people already in front of them.",
+      "Absolutely. You can configure it to answer after-hours calls, missed calls, overflow calls during busy periods, or all incoming calls around the clock.",
   },
   {
-    question: "Can it book directly into my calendar?",
+    question: "Does it replace my existing receptionist?",
     answer:
-      "Only when your calendar or practice system supports a secure connection and your booking rules allow it. Otherwise, it collects details and creates a callback or confirmation request.",
+      "Not necessarily. It can work alongside your existing reception team, handling repetitive enquiries and appointment-related tasks while your staff focus on customers who need personal attention.",
   },
   {
-    question: "How do reminders and follow-ups work?",
+    question: "Can it integrate with my existing practice management software?",
     answer:
-      "Reminders are included in the receptionist setup. We configure approved day-before and hour-before messages, confirmation rules, and stop rules around your supported calendar.",
+      "We build integrations with existing practice management and booking systems. During your consultation, we'll assess compatibility with your software and determine the best integration approach.",
+  },
+  {
+    question: "Can it book, reschedule and cancel appointments directly?",
+    answer:
+      "Yes, where supported by your booking system. It can check real-time availability, offer alternative times and manage appointments according to your business rules.",
+  },
+  {
+    question: "What happens if the AI doesn't know the answer?",
+    answer:
+      "The AI is trained on your approved business information. When it cannot confidently handle an enquiry, it can escalate the conversation to your team rather than guessing.",
+  },
+  {
+    question: "Can callers speak to a human if needed?",
+    answer:
+      "Yes. Calls can be transferred to your team based on predefined escalation rules. If nobody is available, the AI can capture the enquiry for a follow-up.",
+  },
+  {
+    question: "Can I customise what the AI says and how it responds?",
+    answer:
+      "Yes. Everything from its voice, tone and greeting to its business knowledge, booking rules and escalation behaviour can be tailored to your business.",
+  },
+  {
+    question: "How is my customer and patient information handled?",
+    answer:
+      "We design our solutions around secure integrations, restricted access and appropriate data-handling practices. Specific privacy, storage and compliance requirements are discussed before implementation.",
+  },
+  {
+    question: "How long does it take to get started?",
+    answer:
+      "Most standard implementations can be completed within a few weeks. The exact timeline depends on your requirements, existing software and integration complexity.",
+  },
+  {
+    question: "How much does it cost?",
+    answer:
+      "Pricing depends on your requirements, call volume, communication channels and software integrations. We'll provide a tailored quote after understanding your business.",
+  },
+  {
+    question: "What happens if I need support or want to make changes?",
+    answer:
+      "We offer ongoing support, monitoring and improvements based on your agreed service plan. Your receptionist can evolve as your business requirements change.",
   },
 ];
 
 export default function Index() {
   const bookingHref = useBookCallHref();
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!hero?.parentElement || motionPreference.matches || !("IntersectionObserver" in window) || !Element.prototype.animate) {
+      return;
+    }
+
+    const animations = new Set<Animation>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        observer.unobserve(target);
+        if (target.matches(":focus-within")) continue;
+
+        const animation = target.animate(
+          [{ opacity: 0.2, transform: "translateY(20px)" }, { opacity: 1, transform: "translateY(0)" }],
+          { duration: 500, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+        );
+        animations.add(animation);
+        const forget = () => animations.delete(animation);
+        void animation.finished.then(forget, forget);
+      }
+    }, { rootMargin: "0px 0px -28px 0px" });
+
+    for (const container of hero.parentElement.querySelectorAll(":scope > section > .container-custom")) {
+      if (container.parentElement === hero) continue;
+      const groups = container.querySelectorAll("[data-home-reveal]");
+      if (groups.length) groups.forEach((group) => observer.observe(group));
+      else observer.observe(container);
+    }
+
+    const stop = () => {
+      observer.disconnect();
+      animations.forEach((animation) => animation.cancel());
+      animations.clear();
+    };
+    motionPreference.addEventListener("change", stop);
+    return () => {
+      motionPreference.removeEventListener("change", stop);
+      stop();
+    };
+  }, []);
 
   return (
     <Layout>
@@ -127,7 +193,7 @@ export default function Index() {
         }}
       />
 
-      <section className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-16 md:min-h-[calc(100svh-5rem)] md:py-20">
+      <section ref={heroRef} className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-16 md:min-h-[calc(100svh-5rem)] md:py-20">
         <AnimatedHeroBackground />
         <div className="container-custom relative z-10 text-center">
           <div className="mx-auto max-w-5xl">
@@ -140,14 +206,14 @@ export default function Index() {
             <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-white/85 md:text-xl">
               This AI phone receptionist acts as an AI answering service for calls and messages 24/7, with an AI appointment setter flow, reminders, and follow-ups that fill your schedule.
             </p>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <div className="flex flex-col justify-center gap-4 sm:flex-row sm:flex-wrap">
               <Button asChild size="xl" className="bg-[#FFB703] text-[#102A43] hover:bg-[#E6A500]">
                 <Link to={bookingHref}>
                   Book a free demo <ArrowRight className="ml-2 h-5 w-5" />
                 </Link>
               </Button>
               <Button asChild size="xl" variant="hero-outline">
-                <a href="#hear-it"><Headphones className="mr-2 h-5 w-5" />Hear a sample call</a>
+                <a href={`#${elisDemoSectionId}`}><Phone className="mr-2 h-5 w-5" aria-hidden="true" />Talk to Elis</a>
               </Button>
             </div>
             <div className="mx-auto mt-8 flex max-w-xl flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-white/80">
@@ -157,15 +223,20 @@ export default function Index() {
                 </span>
               ))}
             </div>
+            <HeroIntegrationStrip />
           </div>
         </div>
       </section>
 
-      <section className="section-padding overflow-hidden bg-background">
+      <RevenueLossSection bookingHref={bookingHref} />
+
+      <ElisVoiceDemo bookingHref={bookingHref} />
+
+      <section aria-labelledby="appointment-lifecycle-heading" className="section-padding overflow-hidden bg-background">
         <div className="container-custom">
-          <div className="mx-auto mb-12 max-w-3xl text-center">
+          <div data-home-reveal className="mx-auto mb-12 max-w-3xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent">After the call</p>
-            <h2 className="mb-5 font-display text-3xl font-bold md:text-5xl">
+            <h2 id="appointment-lifecycle-heading" className="mb-5 font-display text-3xl font-bold md:text-5xl">
               One receptionist completes the full appointment lifecycle.
             </h2>
             <p className="text-lg leading-relaxed text-muted-foreground">
@@ -173,8 +244,8 @@ export default function Index() {
             </p>
           </div>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
-            <ol className="space-y-4">
+          <div className={publishAlignLifeConversations ? "grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]" : "mx-auto max-w-3xl"}>
+            <ol data-home-reveal className="space-y-4">
               {lifecycle.map(({ icon: Icon, title, text }, index) => (
                 <li key={title} className="grid grid-cols-[56px_1fr] items-start gap-4">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10">
@@ -191,39 +262,24 @@ export default function Index() {
               ))}
             </ol>
 
-            <div className="mx-auto w-full max-w-sm">
-              <IPhoneMockup>
-                <div className="h-full bg-[#f7f7f7] px-4 pb-4 pt-14 text-left text-gray-900">
-                  <div className="mb-5 border-b border-gray-200 pb-3 text-center">
-                    <p className="text-xs text-gray-500">Messages</p>
-                    <p className="font-semibold">Axioware Receptionist</p>
-                  </div>
-                  <div className="space-y-3 text-sm">
-                    <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#007aff] px-3 py-2 text-white">
-                      Your appointment is Thursday at 10:30 AM. We will remind you tomorrow and one hour before.
-                    </div>
-                    <div className="max-w-[85%] rounded-2xl rounded-bl-md bg-white px-3 py-2 shadow-sm">
-                      Thanks — please remind me tomorrow.
-                    </div>
-                    <div className="ml-auto max-w-[85%] rounded-2xl rounded-br-md bg-[#007aff] px-3 py-2 text-white">
-                      Reminder: your visit is tomorrow at 10:30 AM. Reply Y to confirm or C to reschedule.
-                    </div>
-                  </div>
-                  <div className="absolute bottom-5 left-5 right-5 flex items-center rounded-full border border-gray-200 bg-white px-4 py-2 text-xs text-gray-400">
-                    iMessage <Send className="ml-auto h-4 w-4 text-[#007aff]" />
-                  </div>
-                </div>
-              </IPhoneMockup>
-            </div>
+            {AlignLifeConversations && (
+              <Suspense fallback={null}>
+                <AlignLifeConversations />
+              </Suspense>
+            )}
           </div>
 
-          <div className="mt-10 text-center">
+          <div data-home-reveal className="mt-10 text-center">
             <Button asChild size="xl" className="bg-[#FFB703] text-[#102A43] hover:bg-[#E6A500]">
               <Link to={bookingHref}>Book a free demo <ArrowRight className="ml-2 h-5 w-5" /></Link>
             </Button>
           </div>
         </div>
       </section>
+
+      <FeaturedCaseStudy study={alignLifeCaseStudy} bookingHref={bookingHref} />
+
+      <PracticeIntegrationsSection bookingHref={bookingHref} />
 
       <section className="section-padding bg-secondary/30">
         <div className="container-custom">
@@ -254,41 +310,6 @@ export default function Index() {
                 </Button>
               </CardContent>
             </Card>
-          </div>
-        </div>
-      </section>
-
-      <section id="hear-it" className="scroll-mt-24 section-padding bg-background">
-        <div className="container-custom">
-          <div className="mx-auto mb-10 max-w-3xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-accent">Hear it</p>
-            <h2 className="mb-4 font-display text-3xl font-bold md:text-4xl">Illustrative sample calls</h2>
-            <p className="text-muted-foreground">These transcripts show expected handling patterns. They are not recordings or claims from real customers.</p>
-          </div>
-          <div className="grid gap-5 lg:grid-cols-3">
-            {sampleCalls.map((sample) => (
-              <Card key={sample.title}>
-                <CardHeader>
-                  <CardTitle className="text-lg">{sample.title}</CardTitle>
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-accent">Illustrative transcript</p>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {sample.transcript.map(([speaker, line]) => (
-                      <p key={line} className="text-sm leading-relaxed">
-                        <span className="font-semibold">{speaker}: </span>
-                        <span className="text-muted-foreground">{line}</span>
-                      </p>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Button asChild size="xl" className="bg-[#FFB703] text-[#102A43] hover:bg-[#E6A500]">
-              <Link to={bookingHref}>Book a free demo <ArrowRight className="ml-2 h-5 w-5" /></Link>
-            </Button>
           </div>
         </div>
       </section>

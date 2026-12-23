@@ -1,28 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { isProductionAnalyticsHost, trackAnalyticsEvent } from "@/lib/analytics";
+import {
+  ANALYTICS_CONSENT_KEY as CONSENT_KEY,
+  isProductionAnalyticsHost,
+  readAnalyticsConsent as readConsent,
+  trackAnalyticsEvent,
+  type AnalyticsConsentChoice as ConsentChoice,
+} from "@/lib/analytics";
 
-type ConsentChoice = {
-  analytics: boolean;
-  marketing: boolean;
-};
-
-const CONSENT_KEY = "axioware-cookie-preferences-v1";
 const GA_MEASUREMENT_ID = "G-HSFQR2VB7V";
 const GTM_CONTAINER_ID = "GTM-PM9T3HLH";
-
-function readConsent(): ConsentChoice | null {
-  try {
-    const raw = localStorage.getItem(CONSENT_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<ConsentChoice>;
-    return {
-      analytics: parsed.analytics === true,
-      marketing: parsed.marketing === true,
-    };
-  } catch {
-    return null;
-  }
-}
 
 function loadAnalyticsTag() {
   if (window.gtag) return;

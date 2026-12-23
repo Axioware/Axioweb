@@ -27,6 +27,11 @@ jobs:
           VITE_AGENT_ENGLISH: ${{ secrets.VITE_AGENT_ENGLISH }}
           VITE_AGENT_URDU: ${{ secrets.VITE_AGENT_URDU }}
           VITE_AGENT_ARABIC: ${{ secrets.VITE_AGENT_ARABIC }}
+          VITE_ELIS_AGENT_ID: ${{ vars.VITE_ELIS_AGENT_ID }}
+          VITE_ELIS_SESSION_ENDPOINT: ${{ vars.VITE_ELIS_SESSION_ENDPOINT }}
+          VITE_ELIS_MAX_DURATION_SECONDS: ${{ vars.VITE_ELIS_MAX_DURATION_SECONDS }}
+          VITE_ELIS_MAX_ATTEMPTS: ${{ vars.VITE_ELIS_MAX_ATTEMPTS }}
+          VITE_ELIS_RATE_WINDOW_SECONDS: ${{ vars.VITE_ELIS_RATE_WINDOW_SECONDS }}
           VITE_BASE_URL: ${{ secrets.VITE_BASE_URL }}
         run: npm run build
 

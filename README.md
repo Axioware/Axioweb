@@ -35,6 +35,14 @@ npm run preview
 
 Deployments are automated via GitHub Actions on every push to `main`. The workflow builds the project and syncs the `dist/` folder to AWS S3, then invalidates the CloudFront cache.
 
+## Elis voice demo
+
+Configure a dedicated ElevenLabs voice agent named Elis with a fictional chiropractic practice and demo-only booking actions. For local development, use `.env.local`. For production, use GitHub Actions repository variables.
+
+- The homepage and chiropractor page share the configured public Elis demo agent. `VITE_ELIS_AGENT_ID` overrides its default ID. Set the production hostname allowlist and the call duration, daily call, and concurrency limits in ElevenLabs.
+- For a private agent, set `VITE_ELIS_SESSION_ENDPOINT` to an existing credential endpoint. The site sends a `POST` and expects `{ "token": "..." }` with a short-lived ElevenLabs WebRTC token, or HTTP 429 when rate limited. This endpoint takes precedence over the public agent ID. Keep the ElevenLabs API key and private agent ID on the endpoint's server.
+- `VITE_ELIS_MAX_DURATION_SECONDS`, `VITE_ELIS_MAX_ATTEMPTS` and `VITE_ELIS_RATE_WINDOW_SECONDS` default to 120 seconds and 3 attempts per 600 seconds. These limits apply in the browser. The agent or credential server must enforce production usage limits independently.
+
 ## Project Structure
 
 ```

@@ -21,29 +21,29 @@ import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useBookCallHref } from "@/lib/booking";
-import VoiceAgentDemo from "@/components/VoiceAgentDemo";
+import ElisVoiceDemo from "@/components/ElisVoiceDemo";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const faqs = [
   {
     question: "Will callers know they are speaking with an AI receptionist?",
     answer:
-      "The greeting and call flow are agreed with you. We recommend being transparent with callers and can configure the introduction to identify Remi as an AI receptionist.",
+      "The greeting and call flow are agreed with you. We recommend being transparent with callers and can configure the introduction to identify Elis as an AI receptionist.",
   },
   {
-    question: "Can Remi book adjustments in my calendar?",
+    question: "Can Elis book adjustments in my calendar?",
     answer:
-      "We confirm your calendar and booking rules before setup. If direct scheduling is not supported for your system, Remi can collect the caller's preferred time for your team to confirm.",
+      "We confirm your calendar and booking rules before setup. If direct scheduling is not supported for your system, Elis can collect the caller's preferred time for your team to confirm.",
   },
   {
-    question: "What happens when Remi cannot answer a question?",
+    question: "What happens when Elis cannot answer a question?",
     answer:
-      "Remi follows the approved clinic information and can take a message or route the caller to your team according to the handoff rules you choose.",
+      "Elis follows the approved clinic information and can take a message or route the caller to your team according to the handoff rules you choose.",
   },
   {
-    question: "Does Remi give chiropractic or medical advice?",
+    question: "Does Elis give chiropractic or medical advice?",
     answer:
-      "No. Remi does not diagnose, recommend treatment, or give clinical advice. You can define how clinical or urgent calls should be escalated to your staff.",
+      "No. Elis does not diagnose, recommend treatment, or give clinical advice. You can define how clinical or urgent calls should be escalated to your staff.",
   },
   {
     question: "Will it work with my phone system and practice software?",
@@ -141,9 +141,9 @@ const sampleCalls = [
     title: "New patient booking a first visit",
     lines: [
       ["Caller", "Hi, I'm new to the clinic and would like to book an adjustment."],
-      ["Remi", "Welcome. I can help with an appointment request. What day and time usually work best for you?"],
+      ["Elis", "Welcome. I can help with an appointment request. What day and time usually work best for you?"],
       ["Caller", "Thursday afternoon, if possible."],
-      ["Remi", "I'll check the appointment options available to me and confirm the next step for your visit."],
+      ["Elis", "I'll check the appointment options available to me and confirm the next step for your visit."],
     ],
   },
   {
@@ -151,9 +151,9 @@ const sampleCalls = [
     title: "A question about the clinic",
     lines: [
       ["Caller", "What time do you open tomorrow, and where are you located?"],
-      ["Remi", "I can help with that. The clinic's hours and location are shared using the information your team has approved."],
+      ["Elis", "I can help with that. The clinic's hours and location are shared using the information your team has approved."],
       ["Caller", "Can I ask about treatment for my back?"],
-      ["Remi", "I can't provide clinical advice, but I can take your details or help connect you with the clinic team."],
+      ["Elis", "I can't provide clinical advice, but I can take your details or help connect you with the clinic team."],
     ],
   },
   {
@@ -161,9 +161,9 @@ const sampleCalls = [
     title: "After-hours appointment request",
     lines: [
       ["Caller", "I missed my appointment and need to reschedule."],
-      ["Remi", "I can help start that request. May I have your name and the best number for the clinic to reach you?"],
+      ["Elis", "I can help start that request. May I have your name and the best number for the clinic to reach you?"],
       ["Caller", "It's Jordan, and you can call me tomorrow."],
-      ["Remi", "Thank you, Jordan. I'll pass your request to the team following the clinic's after-hours process."],
+      ["Elis", "Thank you, Jordan. I'll pass your request to the team following the clinic's after-hours process."],
     ],
   },
 ];
@@ -435,7 +435,7 @@ export default function Index() {
     <Layout>
       <SEO
         title="Chiropractor AI Receptionist | Answer Every New Patient Call"
-        description="Remi answers new-patient calls, handles common questions, and helps chiropractic clinics book visits when the front desk is busy or closed."
+        description="Elis answers new-patient calls, handles common questions, and helps chiropractic clinics book visits when the front desk is busy or closed."
         keywords="ai receptionist, ai phone receptionist, ai answering service, ai phone answering service, ai call answering service, answering service for chiropractors, chiropractic answering service, chiropractor receptionist, ai for chiropractors, ai voice agent, ai phone agent, ai appointment setter, ai voicemail, ai receptionist australia, ai calling agent, ai call agent, ai phone caller"
         canonical="/ai-receptionist-for-chiropractors"
         structuredData={{
@@ -525,7 +525,7 @@ export default function Index() {
         <div className="container-custom relative z-10">
           <div className="mx-auto max-w-5xl">
             <span className="mb-6 inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-medium">
-              Remi for Chiropractors
+              Elis for Chiropractors
             </span>
             <h1 className="mx-auto mb-6 max-w-5xl font-display text-4xl font-bold leading-tight md:text-6xl lg:text-7xl">
               Book More New Patients{" "}
@@ -534,7 +534,7 @@ export default function Index() {
               </span>
             </h1>
             <p className="mx-auto mb-8 max-w-3xl text-lg leading-relaxed text-white/85 md:text-xl">
-              Remi answers every call, helps book visits, and sends reminders
+              Elis answers every call, helps book visits, and sends reminders
               before appointments are due, so your schedule stays fuller and
               your team can focus on care.
             </p>
@@ -545,10 +545,10 @@ export default function Index() {
                 </Link>
               </Button>
               <Button asChild size="xl" variant="hero-outline">
-                <Link to="/#call-answering">
-                  <Headphones className="mr-2 h-5 w-5" />
-                  Hear Remi in action
-                </Link>
+                <a href="#call-answering">
+                  <Phone className="mr-2 h-5 w-5" aria-hidden="true" />
+                  Talk to Elis
+                </a>
               </Button>
             </div>
             <p className="mt-6 text-sm text-white/75">
@@ -565,7 +565,7 @@ export default function Index() {
               Chiropractic appointment reminders
             </p>
             <h2 className="mb-4 font-display text-3xl font-bold md:text-4xl">
-              Remi keeps the appointment moving after the call.
+              Elis keeps the appointment moving after the call.
             </h2>
             <p className="leading-relaxed text-muted-foreground">
               The same five-step lifecycle, written around new-patient calls and chiropractic visits.
@@ -617,7 +617,7 @@ export default function Index() {
       </section>
 
       <div id="call-answering" className="scroll-mt-24">
-        <VoiceAgentDemo showPromo clinicType="chiropractic" />
+        <ElisVoiceDemo bookingHref={bookingHref} />
       </div>
 
       <section className="section-padding bg-secondary/30">
@@ -851,7 +851,7 @@ export default function Index() {
               />
               {[
                 ["We learn your clinic", "Share your services, hours, FAQs, booking rules, and handoff preferences."],
-                ["We configure and test Remi", "We build the call flow around your information and test common scenarios together."],
+                ["We configure and test Elis", "We build the call flow around your information and test common scenarios together."],
                 ["Calls follow agreed rules", "Bookings and summaries go to the agreed destination when supported by your setup."],
               ].map(([title, description], index) => (
                 <div key={title} className="relative flex items-start gap-4">
@@ -909,7 +909,7 @@ export default function Index() {
               Designed around patient calls
             </p>
             <h2 className="font-display text-3xl font-bold md:text-4xl">
-              The front-desk tasks Remi can help with.
+              The front-desk tasks Elis can help with.
             </h2>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -1104,7 +1104,7 @@ export default function Index() {
             Ready to stop missing patient calls?
           </h2>
           <p className="mb-8 leading-relaxed text-white/75">
-            Book a consultation and see how Remi could answer calls for
+            Book a consultation and see how Elis could answer calls for
             your chiropractic clinic.
           </p>
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
