@@ -12,6 +12,14 @@ const starters = [
   { icon: MessageCircle, text: "Answer a question about the clinic." },
 ];
 
+const chiropracticStarters = [
+  { icon: CalendarPlus, text: "Book an initial consultation." },
+  { icon: CalendarPlus, text: "Schedule an adjustment." },
+  { icon: CalendarRange, text: "Check a specific chiropractor’s availability." },
+  { icon: CalendarClock, text: "Reschedule an existing appointment." },
+  { icon: MessageCircle, text: "Ask about practice services and opening hours." },
+];
+
 const waveformHeights = [9, 15, 11, 20, 25, 16, 29, 19, 25, 13, 18, 10, 7];
 
 function Waveform({ speaking, muted, getLevel }: {
@@ -149,7 +157,7 @@ function ElisPhone({ bookingHref }: { bookingHref: string }) {
   );
 }
 
-export default function ElisVoiceDemo({ bookingHref }: { bookingHref: string }) {
+export default function ElisVoiceDemo({ bookingHref, chiropractic = false }: { bookingHref: string; chiropractic?: boolean }) {
   return (
     <section
       id={elisDemoSectionId}
@@ -160,15 +168,23 @@ export default function ElisVoiceDemo({ bookingHref }: { bookingHref: string }) 
       <div className="container-custom grid items-center gap-9 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-16">
         <div>
           <h2 id="elis-demo-heading" className="max-w-xl text-balance font-display text-3xl font-bold leading-tight tracking-tight text-primary-dark md:text-5xl">
-            Meet Elis, your AI receptionist.
+            {chiropractic ? "Meet Elis. Your AI chiropractic receptionist." : "Meet Elis, your AI receptionist."}
           </h2>
           <p className="mt-4 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            Don&apos;t just take our word for it. Experience how Elis handles a real conversation.
+            {chiropractic
+              ? "Try a patient call and hear how Elis responds to everyday reception requests."
+              : "Don't just take our word for it. Experience how Elis handles a real conversation."}
+          </p>
+          <p className="mt-4 flex items-center gap-2.5 text-sm font-semibold text-primary sm:text-base">
+            <Phone className="size-4 shrink-0" aria-hidden="true" />
+            Accept the call to speak with Elis live.
           </p>
 
-          <h3 className="mt-7 font-display text-lg font-bold text-primary-dark">Try asking Elis to:</h3>
+          <h3 className="mt-7 font-display text-lg font-bold text-primary-dark">
+            {chiropractic ? "Try a fictional practice scenario" : "Try asking Elis to:"}
+          </h3>
           <ul className="mt-3 max-w-lg divide-y divide-border">
-            {starters.map(({ icon: Icon, text }) => (
+            {(chiropractic ? chiropracticStarters : starters).map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-center gap-3 py-2.5 text-sm font-medium text-primary-dark sm:text-base">
                 <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-secondary text-primary">
                   <Icon className="size-4" aria-hidden="true" />
@@ -179,7 +195,9 @@ export default function ElisVoiceDemo({ bookingHref }: { bookingHref: string }) 
           </ul>
 
           <p className="mt-5 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            This live demonstration uses a fictional chiropractic practice.
+            {chiropractic
+              ? "This live demonstration uses a fictional chiropractic practice. Use made-up patient details."
+              : "This live demonstration uses a fictional chiropractic practice."}
           </p>
         </div>
         <ElisPhone bookingHref={bookingHref} />

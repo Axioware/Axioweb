@@ -9,7 +9,7 @@ export default function CaseStudies() {
     <Layout>
       <SEO
         title="Case Studies"
-        description="Explore AI reception, lead qualification, customer messaging, and workflow systems built for service businesses."
+        description="See how Axioware helps AlignLife Chiropractic manage patient messages, appointments and follow-ups."
         canonical="/case-studies"
         structuredData={generateBreadcrumbSchema([
           { name: "Home", url: "/" },
@@ -24,13 +24,13 @@ export default function CaseStudies() {
           </span>
           <h1 className="font-display text-4xl md:text-6xl font-bold mb-6 text-white">Case Studies</h1>
           <p className="text-lg md:text-xl text-white/85 leading-relaxed">
-            Examples of AI reception, lead follow-up, and workflow systems built for business teams.
+            See how AlignLife Chiropractic manages patient messages, appointments and follow-ups with Axioware.
           </p>
         </div>
       </section>
 
       <section className="section-padding bg-background">
-        <div className="container-custom grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 lg:gap-8">
+        <div className="container-custom grid max-w-3xl gap-6">
           {featuredCaseStudies.map((study) => <CaseStudyCard key={study.slug} study={study} />)}
         </div>
       </section>

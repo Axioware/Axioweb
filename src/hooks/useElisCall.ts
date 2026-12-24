@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Conversation } from "@elevenlabs/client";
+import type { Conversation } from "@elevenlabs/client";
 import { elisDemo, ElisSessionError, getElisSession, reserveElisAttempt, trackElisEvent } from "@/lib/elisDemo";
 
 type CallView =
@@ -114,7 +114,10 @@ export function useElisCall() {
       permissionStream.getTracks().forEach((track) => track.stop());
       if (signal.aborted) return;
 
-      const credentials = await getElisSession(signal);
+      const [credentials, { Conversation }] = await Promise.all([
+        getElisSession(signal),
+        import("@elevenlabs/client"),
+      ]);
       if (signal.aborted) return;
       const session = await Conversation.startSession({
         ...credentials,

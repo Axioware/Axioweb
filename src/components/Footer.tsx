@@ -1,32 +1,8 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Mail, Phone, Linkedin, Facebook, Instagram } from "lucide-react";
 import logoWhite from "@/assets/axioware-logo-white.webp";
-
-const footerGroups = [
-  {
-    title: "Explore",
-    links: [
-      { label: "Chiropractors", href: "/ai-receptionist-for-chiropractors" },
-      { label: "Follow-Ups and Reminders", href: "/follow-ups-and-reminders" },
-      { label: "How It Works", href: "/how-it-works" },
-    ],
-  },
-  {
-    title: "Contact",
-    links: [
-      { label: "Contact", href: "/contact" },
-      { label: "Book a Consultation", href: "/book-demo" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of Service", href: "/terms" },
-    ],
-  },
-];
+import { footerGroups, isNavigationActive } from "@/data/navigation";
 
 const socialLinks = [
   {
@@ -47,10 +23,12 @@ const socialLinks = [
 ];
 
 export default function Footer() {
+  const { pathname } = useLocation();
+
   return (
     <footer className="bg-foreground text-background">
       <div className="container-custom section-padding">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-5 lg:gap-10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -95,7 +73,11 @@ export default function Footer() {
               <ul className="space-y-3">
                 {group.links.map((link) => (
                   <li key={link.label}>
-                    <Link to={link.href} className="text-sm text-background/70 transition-colors hover:text-white">
+                    <Link
+                      to={link.href}
+                      aria-current={isNavigationActive(pathname, link) ? "location" : undefined}
+                      className="rounded-sm text-sm text-background/70 transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 aria-[current=location]:text-white aria-[current=location]:underline aria-[current=location]:underline-offset-4"
+                    >
                       {link.label}
                     </Link>
                   </li>
@@ -106,7 +88,7 @@ export default function Footer() {
         </div>
         <div className="mt-12 flex flex-col gap-4 border-t border-background/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-background/60">© {new Date().getFullYear()} Axioware. All rights reserved.</p>
-          <div className="flex items-center gap-3 text-sm text-background/70">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-background/70">
             <Phone className="h-4 w-4 text-primary-light" aria-hidden="true" />
             <a href="tel:+923258988683" className="hover:text-white">+92 325 8988683</a>
             <Mail className="ml-3 h-4 w-4 text-primary-light" aria-hidden="true" />

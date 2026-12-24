@@ -1,45 +1,38 @@
-import { useEffect } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowRight, Home } from "lucide-react";
+import { Link } from "react-router-dom";
 import Layout from "@/components/Layout";
-import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import { Button } from "@/components/ui/button";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
     <Layout>
-      <SEO title="Page not found" canonical={location.pathname} noIndex />
-      <section className="min-h-[calc(100svh-4rem)] flex items-center bg-background py-20">
-        <div className="container-custom text-center">
-          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.22em] text-primary">404</p>
-          <h1 className="font-display text-4xl md:text-6xl font-bold text-foreground mb-5">Page not found</h1>
-          <p className="mx-auto mb-8 max-w-xl text-base md:text-lg text-muted-foreground leading-relaxed">
-            This page is not available yet. For now, use the main navigation to continue exploring Axioware.
+      <SEO
+        title="Page not found"
+        description="We couldn’t find this page. Return to the Axioware homepage or browse our case studies."
+        canonical="/404.html"
+        noIndex
+      />
+      <section aria-labelledby="not-found-heading" className="flex min-h-[calc(100svh-8rem)] items-center bg-primary-dark py-14 text-center text-white md:min-h-[calc(100svh-5rem)] md:py-20">
+        <div className="container-custom">
+          <p className="mb-4 font-display text-6xl font-extrabold leading-none tracking-tight text-teal-200 sm:text-7xl">404</p>
+          <h1 id="not-found-heading" className="font-display text-4xl font-bold tracking-tight sm:text-5xl">Page not found</h1>
+          <p className="mx-auto mt-4 max-w-md text-pretty leading-relaxed text-white/85">
+            The link may be outdated or the address may have been entered incorrectly.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <Button asChild className="rounded-full px-6">
-              <Link to="/">
-                <Home className="w-4 h-4 mr-2" />
-                Return Home
-              </Link>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Button asChild size="lg" className="rounded-xl bg-[#FFB703] font-semibold text-[#102A43] hover:bg-[#E6A500]">
+              <Link to="/"><Home aria-hidden="true" /> Back to home</Link>
             </Button>
-            <Button asChild variant="outline" className="rounded-full px-6">
-              <Link to="/contact">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Contact Us
-              </Link>
+            <Button asChild size="lg" variant="hero-outline">
+              <Link to="/case-studies">View case studies <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>
+          <Link to="/contact" className="mt-5 inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-teal-200 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-200">
+            Contact us
+          </Link>
         </div>
       </section>
     </Layout>
   );
-};
-
-export default NotFound;
+}

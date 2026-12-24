@@ -14,7 +14,7 @@ function DashboardStack({ dashboards }: { dashboards: HomepageCaseStudy["dashboa
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-[radial-gradient(ellipse_at_42%_35%,white,hsl(var(--secondary))_65%,hsl(var(--secondary-dark)))]">
+    <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[radial-gradient(ellipse_at_42%_35%,hsl(var(--primary)),hsl(var(--primary-dark))_75%)]">
       <ul
         role="list"
         aria-label="Dashboard screenshots"
@@ -73,7 +73,7 @@ function ConversationGallery({ conversations }: { conversations: Screenshot[] })
 
   return (
     <div>
-      <h3 id={headingId} className="mb-6 max-w-2xl text-balance font-display text-2xl font-bold text-primary-dark md:text-4xl">
+      <h3 id={headingId} className="mb-6 max-w-2xl text-balance font-display text-2xl font-bold text-white md:text-4xl">
         See how it handles real patient conversations.
       </h3>
       <Carousel
@@ -94,7 +94,7 @@ function ConversationGallery({ conversations }: { conversations: Screenshot[] })
             >
               <figure>
                 <CaseStudyScreenshot screenshot={screenshot} kind="conversation" />
-                <figcaption className="mt-3 text-sm font-semibold text-primary-dark">{screenshot.title}</figcaption>
+                <figcaption className="mt-3 text-sm font-semibold text-white">{screenshot.title}</figcaption>
               </figure>
             </CarouselItem>
           ))}
@@ -104,7 +104,7 @@ function ConversationGallery({ conversations }: { conversations: Screenshot[] })
           <CarouselNext className="static size-11 translate-y-0 border-border" />
         </div>
       </Carousel>
-      <p className="mt-4 text-sm text-muted-foreground">
+      <p className="mt-4 text-sm text-white/75">
         {hasImages
           ? "Identifying patient information has been removed from the screenshots."
           : "Screenshots will be added after identifying patient information has been removed."}
@@ -116,19 +116,23 @@ function ConversationGallery({ conversations }: { conversations: Screenshot[] })
 export default function FeaturedCaseStudy({
   study,
   bookingHref,
+  caseStudyHref,
+  context,
   children,
 }: {
   study: HomepageCaseStudy;
   bookingHref: string;
+  caseStudyHref?: string;
+  context?: string;
   children?: ReactNode;
 }) {
   const headingId = useId();
 
   return (
-    <section aria-labelledby={headingId} className="section-padding border-y border-border/70 bg-white">
+    <section aria-labelledby={headingId} className="section-padding bg-primary-dark text-white">
       <div className="container-custom space-y-14 md:space-y-20">
         <div data-home-reveal>
-          <h2 id={headingId} className="mb-8 font-display text-3xl font-bold tracking-tight text-primary-dark md:mb-10 md:text-5xl">
+          <h2 id={headingId} className="mb-8 font-display text-3xl font-bold tracking-tight md:mb-10 md:text-5xl">
             Real businesses. Real impact.
           </h2>
           <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:gap-12">
@@ -144,25 +148,29 @@ export default function FeaturedCaseStudy({
                     className={cn(
                       "shrink-0 object-contain",
                       study.logo.background === "dark"
-                        ? "size-20 rounded-xl bg-primary-dark p-2.5"
+                        ? "size-20 rounded-xl border border-white/15 bg-white/5 p-2.5"
                         : "h-auto max-h-12 w-auto max-w-[9rem]",
                     )}
                   />
                 ) : (
-                  <span className="rounded-lg bg-secondary/70 px-3 py-2 text-xs font-medium text-muted-foreground">
+                  <span className="rounded-lg bg-white/10 px-3 py-2 text-xs font-medium text-white/80">
                     Client logo pending
                   </span>
                 )}
-                <p className="text-sm font-semibold text-primary">{study.client}</p>
+                <p className="text-sm font-semibold text-teal-200">{study.client}</p>
               </div>
-              <h3 className="font-display text-2xl font-bold text-primary-dark md:text-3xl">{study.title}</h3>
-              <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{study.description}</p>
+              <h3 className="font-display text-2xl font-bold md:text-3xl">{study.title}</h3>
+              <p className="mt-3 max-w-xl leading-relaxed text-white/80">{study.description}</p>
+              {context && <p className="mt-2 max-w-xl text-sm leading-relaxed text-teal-100">{context}</p>}
+              <Link to={caseStudyHref ?? `/case-studies/${study.slug}`} className="mt-4 inline-flex min-h-10 items-center gap-2 font-semibold text-teal-200 hover:underline">
+                View case study <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
             </div>
-            <dl className="grid grid-cols-2 gap-4 rounded-2xl bg-secondary/60 p-4 sm:gap-6 sm:p-7">
+            <dl className="grid grid-cols-2 gap-4 rounded-2xl border border-white/15 bg-white/[0.06] p-4 sm:gap-6 sm:p-7">
               {study.metrics.map(({ value, label }) => (
                 <div key={label} className="flex flex-col gap-2">
-                  <dt className="order-2 text-sm font-medium leading-snug text-primary-dark">{label}</dt>
-                  <dd className="font-display text-3xl font-extrabold tracking-tight text-[color:color-mix(in_srgb,hsl(var(--accent))_78%,hsl(var(--primary-dark)))] md:text-5xl">{value}</dd>
+                  <dt className="order-2 text-sm font-medium leading-snug text-white/80">{label}</dt>
+                  <dd className="font-display text-3xl font-extrabold tracking-tight text-teal-200 md:text-5xl">{value}</dd>
                 </div>
               ))}
             </dl>
@@ -172,13 +180,13 @@ export default function FeaturedCaseStudy({
         <div data-home-reveal className="grid items-center gap-7 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
           <DashboardGallery dashboards={study.dashboards} />
           <div>
-            <h3 className="text-balance font-display text-2xl font-bold text-primary-dark md:text-3xl">
+            <h3 className="text-balance font-display text-2xl font-bold md:text-3xl">
               {study.dashboardHeading}
             </h3>
             <ul className="mt-5 space-y-4">
               {study.capabilities.map((capability) => (
-                <li key={capability} className="flex items-start gap-3 leading-relaxed text-muted-foreground">
-                  <Check className="mt-1 size-4 shrink-0 text-primary-light" aria-hidden="true" />
+                <li key={capability} className="flex items-start gap-3 leading-relaxed text-white/80">
+                  <Check className="mt-1 size-4 shrink-0 text-teal-200" aria-hidden="true" />
                   {capability}
                 </li>
               ))}
@@ -188,8 +196,8 @@ export default function FeaturedCaseStudy({
 
         {children ?? (study.conversations?.length ? <ConversationGallery conversations={study.conversations} /> : null)}
 
-        <div data-home-reveal className="flex flex-col items-center gap-5 rounded-2xl bg-secondary/60 px-5 py-8 text-center md:py-10 lg:flex-row lg:justify-between lg:gap-8 lg:px-10 lg:text-left">
-          <h3 className="text-balance font-display text-2xl font-bold text-primary-dark md:text-3xl">
+        <div data-home-reveal className="flex flex-col items-center gap-5 rounded-2xl border border-white/15 bg-white/[0.06] px-5 py-8 text-center md:py-10 lg:flex-row lg:justify-between lg:gap-8 lg:px-10 lg:text-left">
+          <h3 className="text-balance font-display text-2xl font-bold md:text-3xl">
             Imagine what this could do for your practice.
           </h3>
           <Button asChild size="xl" className="bg-[#FFB703] px-6 text-[#102A43] hover:bg-[#E6A500] sm:px-10">

@@ -3,7 +3,6 @@ import {
   ArrowRight,
   CalendarCheck,
   Check,
-  Clock3,
   Headset,
   LockKeyhole,
   Phone,
@@ -14,50 +13,8 @@ import SEO, { generateFAQSchema } from "@/components/SEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { receptionistFaqs } from "@/data/receptionistFaqs";
 import { useBookCallHref } from "@/lib/booking";
-
-const faqs = [
-  {
-    question: "Will patients know they are speaking with an AI?",
-    answer:
-      "The greeting is configured with you. We recommend telling callers they are speaking with an AI receptionist and can include that in Remi's introduction.",
-  },
-  {
-    question: "What if Remi cannot answer a question?",
-    answer:
-      "Remi uses clinic information that you approve. If she cannot answer, she can take a message or route the caller to a staff member according to your handoff rules.",
-  },
-  {
-    question: "How long does setup take?",
-    answer:
-      "Timing depends on the information, phone routing, calendar access, and testing your clinic needs. We confirm a timeline after reviewing your setup.",
-  },
-  {
-    question: "Does it work with my phone number and practice software?",
-    answer:
-      "We review your current phone and practice systems first. We confirm supported connections for your specific setup before any work begins.",
-  },
-  {
-    question: "Can Remi book directly into my calendar?",
-    answer:
-      "Direct booking depends on the calendar connection and permissions available. If it is not supported, Remi can collect appointment preferences for your team to confirm.",
-  },
-  {
-    question: "What happens with urgent or emergency calls?",
-    answer:
-      "Remi does not provide clinical advice. You define the routing instructions for urgent or clinical calls, including when a call should be passed to your team.",
-  },
-  {
-    question: "Is patient information kept secure?",
-    answer:
-      "Before launch, discuss what information is collected, access, retention, and any call recordings for your setup. Review the privacy policy and confirm your requirements with Axioware.",
-  },
-  {
-    question: "Is there a long-term contract?",
-    answer:
-      "Contract terms are provided with your quote. Ask us to confirm the term, renewal, and cancellation details before agreeing to a service.",
-  },
-];
 
 const featureGroups = [
   {
@@ -294,93 +251,24 @@ export function ChiropractorHowItWorks() {
   );
 }
 
-export function ChiropractorPricing() {
-  const bookingHref = useBookCallHref();
-
+export function ReceptionistFAQ() {
   return (
     <Layout>
       <SEO
-        title="Pricing | Chiropractic AI Receptionist"
-        description="Get a chiropractic receptionist quote based on call volume, coverage hours, booking flow, and required integrations."
-        canonical="/pricing"
-      />
-      <PageIntro
-        eyebrow="Pricing"
-        title="Pricing that reflects your clinic's call flow."
-        description="We review the setup before quoting, so you can understand what is included and which costs depend on your systems."
-      />
-      <section className="section-padding bg-background">
-        <div className="container-custom mx-auto max-w-5xl">
-          <div className="grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
-            <Card className="border-primary/20">
-              <CardHeader>
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-accent">Custom quote</p>
-                <CardTitle className="font-display text-3xl">Know what you are paying for.</CardTitle>
-                <p className="text-muted-foreground">
-                  No placeholder plan prices. Your quote follows a review of your requirements.
-                </p>
-              </CardHeader>
-              <CardContent>
-                <ul className="space-y-4">
-                  {[
-                    "Clinic hours and expected call volume",
-                    "New-patient intake and scheduling needs",
-                    "Phone, calendar, and practice-management compatibility",
-                    "Handoffs, call summaries, and any requested follow-up",
-                  ].map((item) => (
-                    <li key={item} className="flex gap-3 text-muted-foreground">
-                      <Check className="h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <Button asChild size="lg" className="mt-8 bg-[#FFB703] text-[#102A43] hover:bg-[#E6A500]">
-                  <Link to={bookingHref}>Discuss your clinic's pricing</Link>
-                </Button>
-              </CardContent>
-            </Card>
-            <Card className="bg-secondary/30">
-              <CardHeader>
-                <Clock3 className="mb-2 h-6 w-6 text-accent" aria-hidden="true" />
-                <CardTitle>What happens next?</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4 text-sm leading-relaxed text-muted-foreground">
-                <p>1. We learn how your clinic handles new and existing patient calls.</p>
-                <p>2. We check the phone and scheduling connections you need.</p>
-                <p>3. We share a quote and clarify scope before any commitment.</p>
-                <p>4. You decide whether the proposed setup is right for your clinic.</p>
-              </CardContent>
-            </Card>
-          </div>
-          <p className="mt-6 text-sm leading-relaxed text-muted-foreground">
-            Specific plan rates, included minutes, setup charges, contract terms,
-            and add-ons have not been provided for this site and are not listed
-            as established prices. Ask for these details in writing with your quote.
-          </p>
-        </div>
-      </section>
-    </Layout>
-  );
-}
-
-export function ChiropractorFAQ() {
-  return (
-    <Layout>
-      <SEO
-        title="FAQ | Chiropractic AI Receptionist"
-        description="Answers to common questions about chiropractic receptionist call handling, appointment booking, setup, privacy, and pricing."
+        title="AI Receptionist FAQ"
+        description="Answers to common questions about Axioware’s AI receptionists, including calls, bookings, integrations, setup and support."
         canonical="/faq"
-        structuredData={generateFAQSchema(faqs)}
+        structuredData={generateFAQSchema(receptionistFaqs)}
       />
       <PageIntro
         eyebrow="Frequently asked questions"
         title="Answers before your consultation."
-        description="Understand what Remi can handle, what your clinic controls, and what we confirm before setup."
+        description="Find out how an AI receptionist can work with your team, phone number and booking software."
       />
       <section className="section-padding bg-background">
         <div className="container-custom mx-auto max-w-3xl">
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((faq, index) => (
+            {receptionistFaqs.map((faq, index) => (
               <AccordionItem key={faq.question} value={`faq-${index}`}>
                 <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
                 <AccordionContent className="leading-relaxed text-muted-foreground">

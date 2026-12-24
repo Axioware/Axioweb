@@ -6,7 +6,6 @@ import PageLoader from "./PageLoader";
 import Index from "@/pages/Index";
 import About from "@/pages/About";
 import Contact from "@/pages/Contact";
-import Portfolio from "@/pages/Portfolio";
 import Services from "@/pages/Services";
 import Blog from "@/pages/Blog";
 import BlogArticle from "@/pages/BlogArticle";
@@ -14,24 +13,27 @@ import VoiceAgentsService from "@/pages/services/VoiceAgents";
 import ChatbotsService from "@/pages/services/Chatbots";
 import GenericService from "@/pages/services/GenericService";
 import ServicePageTemplate, { servicePages } from "@/pages/services/ServicePageTemplate";
-import DentalAgent from "@/pages/DentalAgent";
 import NotFound from "@/pages/NotFound";
 import PrivacyPolicy from "@/pages/PrivacyPolicy";
 import TermsOfService from "@/pages/TermsOfService";
 import Careers from "@/pages/Careers";
 import CaseStudies from "@/pages/CaseStudies";
 import CaseStudyDetail from "@/pages/CaseStudyDetail";
-import DentalClinics from "@/pages/DentalClinics";
+import IndustrySolutionPage from "@/pages/IndustrySolutionPage";
+import CustomAiSolutions from "@/pages/CustomAiSolutions";
+import { solutions } from "@/data/navigation";
 import ChiropractorClinics from "@/pages/ChiropractorClinics";
 import BookDemo from "@/pages/BookDemo";
 import FollowUpsAndReminders from "@/pages/FollowUpsAndReminders";
 import HowItWorks from "@/pages/HowItWorks";
 import {
-  ChiropractorFAQ,
+  ReceptionistFAQ,
   ChiropractorFeatures,
-  ChiropractorPricing,
 } from "@/pages/ChiropractorInfoPages";
-import { trackAnalyticsEvent } from "@/lib/analytics";
+import { readAnalyticsConsent, trackAnalyticsEvent } from "@/lib/analytics";
+
+const loadDentalAgent = () => import("@/pages/DentalAgent");
+const DentalAgent = import.meta.env.SSR ? (await loadDentalAgent()).default : lazy(loadDentalAgent);
 
 export default function AnimatedRoutes() {
   const location = useLocation();
@@ -80,6 +82,7 @@ export default function AnimatedRoutes() {
 
   useEffect(() => {
     const handleBookingClick = (event: MouseEvent) => {
+      if (!readAnalyticsConsent()?.analytics) return;
       const target = event.target;
       if (!(target instanceof Element)) return;
 
@@ -113,8 +116,7 @@ export default function AnimatedRoutes() {
         <Route path="/features" element={<PageTransition><ChiropractorFeatures /></PageTransition>} />
         <Route path="/how-it-works" element={<PageTransition><HowItWorks /></PageTransition>} />
         <Route path="/follow-ups-and-reminders" element={<PageTransition><FollowUpsAndReminders /></PageTransition>} />
-        <Route path="/pricing" element={<PageTransition><ChiropractorPricing /></PageTransition>} />
-        <Route path="/faq" element={<PageTransition><ChiropractorFAQ /></PageTransition>} />
+        <Route path="/faq" element={<PageTransition><ReceptionistFAQ /></PageTransition>} />
         <Route path="/book-consultation" element={<Navigate to={`/book-demo${location.search}`} replace />} />
         <Route path="/book-demo" element={<PageTransition><BookDemo /></PageTransition>} />
         <Route
@@ -133,22 +135,9 @@ export default function AnimatedRoutes() {
             </PageTransition>
           }
         />
-        <Route
-          path="/portfolio"
-          element={
-            <PageTransition>
-              <Portfolio />
-            </PageTransition>
-          }
-        />
-        <Route
-          path="/case-studies"
-          element={
-            <PageTransition>
-              <CaseStudies />
-            </PageTransition>
-          }
-        />
+        {["/case-studies", "/portfolio"].map((href) => (
+          <Route key={href} path={href} element={<PageTransition><CaseStudies /></PageTransition>} />
+        ))}
         <Route
           path="/case-studies/:slug"
           element={
@@ -181,8 +170,14 @@ export default function AnimatedRoutes() {
             </PageTransition>
           }
         />
-        <Route path="/ai-receptionist-for-dental-clinics" element={<PageTransition><DentalClinics /></PageTransition>} />
-        <Route path="/ai-receptionist-for-chiropractors" element={<PageTransition><ChiropractorClinics /></PageTransition>} />
+        {[solutions.dentists.href, ...solutions.dentists.aliases].map((href) => (
+          <Route key={href} path={href} element={<PageTransition><IndustrySolutionPage industry="dentists" /></PageTransition>} />
+        ))}
+        <Route path={solutions.chiropractors.href} element={<PageTransition><ChiropractorClinics /></PageTransition>} />
+        <Route path={solutions.spas.href} element={<PageTransition><IndustrySolutionPage industry="spas" /></PageTransition>} />
+        {[solutions.customAi.href, ...solutions.customAi.aliases].map((href) => (
+          <Route key={href} path={href} element={<PageTransition><CustomAiSolutions /></PageTransition>} />
+        ))}
         <Route
           path="/services/ai-receptionist"
           element={
@@ -267,7 +262,9 @@ export default function AnimatedRoutes() {
           path="/dental-agent"
           element={
             <PageTransition>
-              <DentalAgent />
+              <Suspense fallback={<PageLoader />}>
+                <DentalAgent />
+              </Suspense>
             </PageTransition>
           }
         />

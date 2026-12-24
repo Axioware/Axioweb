@@ -1,22 +1,13 @@
-import { Fragment, useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { CheckCircle2, MessageSquare, Pause, Play } from "lucide-react";
 import IPhoneMockup from "@/components/IPhoneMockup";
 import { missedVisitConversation } from "@/data/alignLifeConversations";
 import { cn } from "@/lib/utils";
+import RedactedMessage from "./RedactedMessage";
 
 const pixelsPerMillisecond = 0.024;
 const bottomPauseMs = 2000;
-
-function RedactedMessage({ text }: { text: string }) {
-  return text.split(/(█+)/u).map((part, index) =>
-    part.startsWith("█") ? (
-      <span key={index} role="img" aria-label="Redacted" className="inline-block h-[0.85em] w-[3.25em] rounded-[1px] bg-black align-baseline" />
-    ) : (
-      <Fragment key={index}>{part}</Fragment>
-    ),
-  );
-}
 
 function ConversationViewer({ playing }: { playing: boolean }) {
   const { title, messages, outcome } = missedVisitConversation;

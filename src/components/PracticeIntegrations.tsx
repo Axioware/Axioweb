@@ -6,12 +6,6 @@ import { cn } from "@/lib/utils";
 
 const sectionId = "practice-management-integrations";
 
-const statusLabels = {
-  confirmed: "Confirmed integration",
-  potential: "Potential option",
-  assessment: "By assessment",
-};
-
 const capabilities = [
   {
     icon: CalendarClock,
@@ -35,18 +29,18 @@ const capabilities = [
   },
 ];
 
-export function HeroIntegrationStrip() {
-  const confirmedPlatforms = practiceIntegrations
-    .filter(({ status }) => status === "confirmed")
-    .map(({ name }) => name)
-    .join(", ");
+const clinicCapabilities = [
+  { icon: UserRoundSearch, title: "Practitioners and locations", description: "Find the right calendar and match existing patient records where supported." },
+  { icon: CalendarClock, title: "Appointment types and durations", description: "Use your rules for initial consultations, adjustments and follow-up visits." },
+  { icon: CalendarCheck, title: "Live booking and changes", description: "Check real-time availability and create, move or cancel appointments where supported." },
+];
 
+export function HeroIntegrationStrip({ className }: { className?: string }) {
   return (
     <a
       href={`#${sectionId}`}
       aria-labelledby="hero-integration-caption hero-integration-logos"
-      aria-describedby="hero-integration-compatibility"
-      className="group mx-auto mt-5 grid max-w-sm items-center gap-y-2.5 border-t border-white/25 pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-6 md:max-w-[43rem] md:grid-cols-[17rem_minmax(0,1fr)] md:gap-x-7 md:gap-y-1 md:pt-4 md:text-left"
+      className={cn("group mx-auto mt-5 grid max-w-sm items-center gap-y-2.5 border-t border-white/25 pt-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:mt-6 md:max-w-[43rem] md:grid-cols-[17rem_minmax(0,1fr)] md:gap-x-7 md:gap-y-1 md:pt-4 md:text-left", className)}
     >
       <span
         id="hero-integration-caption"
@@ -55,21 +49,16 @@ export function HeroIntegrationStrip() {
         Built to work with your existing practice management software.
         <ArrowDown className="size-3.5 shrink-0 text-white/65 group-hover:text-white" aria-hidden="true" />
       </span>
-      <span id="hero-integration-logos" className="grid auto-cols-fr grid-flow-col items-center gap-2.5 md:col-start-2 md:row-span-2 md:row-start-1 md:gap-4">
-        {practiceIntegrations.map((integration) => (
-          integration.status !== "assessment" && (
-            <img key={integration.name} src={integration.logo} alt={integration.name} className="h-5 w-full min-w-0 object-contain opacity-90 group-hover:opacity-100 md:h-6" />
-          )
+      <span id="hero-integration-logos" className="grid auto-cols-fr grid-flow-col items-center gap-2.5 md:gap-4">
+        {practiceIntegrations.map(({ name, logo }) => (
+          <img key={name} src={logo} alt={name} className="h-5 w-full min-w-0 object-contain opacity-90 group-hover:opacity-100 md:h-6" />
         ))}
-      </span>
-      <span id="hero-integration-compatibility" className="text-xs leading-snug text-white/75 md:col-start-1 md:row-start-2">
-        {confirmedPlatforms} confirmed.
       </span>
     </a>
   );
 }
 
-export function PracticeIntegrationsSection({ bookingHref }: { bookingHref: string }) {
+export function PracticeIntegrationsSection({ bookingHref, chiropractic = false }: { bookingHref: string; chiropractic?: boolean }) {
   return (
     <section
       id={sectionId}
@@ -86,7 +75,7 @@ export function PracticeIntegrationsSection({ bookingHref }: { bookingHref: stri
             Our AI receptionist is designed to work alongside your existing practice management software, without unnecessarily changing how your team operates.
           </p>
           <ul aria-label="Capabilities with supported integrations" className="mt-7 space-y-4">
-            {capabilities.map(({ icon: Icon, title, description }) => (
+            {(chiropractic ? clinicCapabilities : capabilities).map(({ icon: Icon, title, description }) => (
               <li key={title} className="flex items-start gap-3.5">
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent/15 text-primary">
                   <Icon className="size-4" aria-hidden="true" />
@@ -101,25 +90,21 @@ export function PracticeIntegrationsSection({ bookingHref }: { bookingHref: stri
         </div>
 
         <div>
-          <ul aria-label="Practice software compatibility" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary shadow-soft sm:grid-cols-3">
-            {practiceIntegrations.map((integration) => (
-              <li key={integration.name} className="flex min-w-0 flex-col items-center justify-center gap-2 bg-primary-dark px-3 py-4 text-center sm:py-5">
-                {integration.status === "assessment" ? (
-                  <span className="flex h-8 items-center justify-center gap-1.5 text-xs font-semibold leading-tight text-white sm:text-sm">
-                    <Plug className="size-4 shrink-0" aria-hidden="true" />
-                    {integration.name}
-                  </span>
-                ) : (
-                  <img src={integration.logo} alt={integration.name} className="h-8 w-full max-w-28 object-contain" />
-                )}
-                <span className={cn("text-xs leading-tight", integration.status === "confirmed" ? "font-semibold text-accent" : "text-white/80")}>
-                  {statusLabels[integration.status]}
-                </span>
+          <ul aria-label="Practice software integrations" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-primary shadow-soft sm:grid-cols-3">
+            {practiceIntegrations.map(({ name, logo }) => (
+              <li key={name} className="flex min-w-0 items-center justify-center bg-primary-dark px-3 py-5 sm:py-6">
+                <img src={logo} alt={name} className="h-8 w-full max-w-28 object-contain" />
               </li>
             ))}
+            <li className="flex items-center justify-center gap-1.5 bg-primary-dark px-3 py-5 text-center text-xs font-semibold text-white sm:py-6 sm:text-sm">
+              <Plug className="size-4 shrink-0" aria-hidden="true" />
+              Custom integrations
+            </li>
           </ul>
           <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-            Available features vary by practice setup.
+            {chiropractic
+              ? "The five listed platforms are supported. Custom integrations and available actions depend on your setup."
+              : "Available features vary by practice setup."}
           </p>
 
           <div className="mt-6 rounded-2xl bg-white p-5 shadow-card sm:p-6">

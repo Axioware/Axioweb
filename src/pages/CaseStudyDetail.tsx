@@ -1,8 +1,9 @@
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import CTASection from "@/components/CTASection";
+import NotFound from "@/pages/NotFound";
 import FlowDiagram from "@/components/case-studies/FlowDiagram";
 import { Button } from "@/components/ui/button";
 import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
@@ -23,7 +24,7 @@ export default function CaseStudyDetail() {
   const { slug } = useParams();
   const study = featuredCaseStudies.find((item) => item.slug === slug);
 
-  if (!study) return <Navigate to="/case-studies" replace />;
+  if (!study) return <NotFound />;
 
   const canonical = `/case-studies/${study.slug}`;
 

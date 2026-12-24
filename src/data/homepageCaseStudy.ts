@@ -12,6 +12,7 @@ export interface CaseStudyScreenshot {
 }
 
 export interface HomepageCaseStudy {
+  slug: string;
   client: string;
   logo?: CaseStudyImage & { background?: "dark" };
   title: string;
@@ -25,6 +26,7 @@ export interface HomepageCaseStudy {
 
 // Add only authorised branding and anonymised screenshots, with their original dimensions.
 export const alignLifeCaseStudy: HomepageCaseStudy = {
+  slug: "alignlife-chiropractic",
   client: "AlignLife Chiropractic",
   logo: {
     src: "/images/case-studies/alignlife/logo.webp",
@@ -37,7 +39,7 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
   description:
     "The system handles routine patient messages and manages bookings, rescheduling and cancellations through AlignLife’s existing practice management software.",
   metrics: [
-    { value: "213", label: "AI-handled messages in 30 days" },
+    { value: "311", label: "AI-handled messages in 30 days" },
     { value: "~15 hours", label: "Reported staff time saved per week" },
   ],
   dashboardHeading: "Patient communication, managed automatically.",

@@ -1,5 +1,6 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import type { CaseStudy, ServiceSlug } from "@/data/caseStudies";
 import FlowDiagram from "./FlowDiagram";
 
@@ -15,13 +16,14 @@ const serviceLabels: Record<ServiceSlug, string> = {
 
 interface CaseStudyCardProps {
   study: CaseStudy;
+  showVideoReview?: boolean;
 }
 
-export default function CaseStudyCard({ study }: CaseStudyCardProps) {
+export default function CaseStudyCard({ study, showVideoReview = false }: CaseStudyCardProps) {
   return (
     <article className="h-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm flex flex-col">
       <div className="p-4 pb-0">
-        <FlowDiagram nodes={study.flow} compact />
+        <FlowDiagram nodes={study.flow} />
       </div>
       <div className="p-6 flex flex-col flex-1">
         <p className="text-sm font-medium text-accent mb-3">{study.clientLabel}</p>
@@ -34,13 +36,24 @@ export default function CaseStudyCard({ study }: CaseStudyCardProps) {
         </div>
         <h2 className="font-display text-xl md:text-2xl font-bold text-foreground mb-3">{study.title}</h2>
         <p className="text-muted-foreground leading-relaxed mb-6 flex-1">{study.summary}</p>
-        <Link
-          to={`/case-studies/${study.slug}`}
-          className="inline-flex items-center gap-2 text-accent font-medium hover:text-primary transition-colors mt-auto"
-        >
-          Read the case study
-          <ArrowRight className="w-4 h-4" />
-        </Link>
+        <div className="mt-auto flex flex-wrap items-center gap-3">
+          <Link
+            to={`/case-studies/${study.slug}`}
+            className="inline-flex min-h-9 items-center gap-2 font-semibold text-primary hover:underline"
+          >
+            View case study
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          {showVideoReview && (study.videoReviewUrl ? (
+            <Button asChild variant="outline" size="sm">
+              <a href={study.videoReviewUrl}><Play aria-hidden="true" />Watch video review</a>
+            </Button>
+          ) : (
+            <Button type="button" disabled variant="outline" size="sm" className="border-border text-muted-foreground">
+              <Play aria-hidden="true" />Watch video review
+            </Button>
+          ))}
+        </div>
       </div>
     </article>
   );

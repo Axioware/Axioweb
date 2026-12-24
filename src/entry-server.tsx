@@ -3,6 +3,7 @@ import { StaticRouter } from "react-router-dom/server";
 import { AppProviders } from "./App";
 import AnimatedRoutes from "./components/AnimatedRoutes";
 import { blogPosts } from "./data/blogArticles";
+import { solutions } from "./data/navigation";
 import { featuredCaseStudies } from "./data/caseStudies";
 import { servicePages } from "./pages/services/ServicePageTemplate";
 import { serviceData } from "./pages/services/GenericService";
@@ -19,7 +20,9 @@ export function getPrerenderRoutes(sitemapUrls: string[] = []) {
     "/services/voice-agents",
     "/services/chatbots",
     "/dental-agent",
-    "/ai-receptionist-for-dental-clinics",
+    solutions.dentists.href,
+    ...solutions.dentists.aliases,
+    ...solutions.customAi.aliases,
     "/privacy",
     "/terms",
     "/careers",
