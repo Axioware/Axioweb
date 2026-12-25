@@ -7,6 +7,7 @@ interface SEOProps {
   keywords?: string;
   canonical?: string;
   ogImage?: string;
+  ogImageDimensions?: { width: number; height: number };
   ogType?: "website" | "article" | "product";
   ogLocale?: string;
   twitterCard?: "summary" | "summary_large_image";
@@ -34,6 +35,7 @@ export default function SEO({
   keywords,
   canonical,
   ogImage = DEFAULT_OG_IMAGE,
+  ogImageDimensions,
   ogType = "website",
   ogLocale = "en_GB",
   twitterCard = "summary_large_image",
@@ -67,8 +69,8 @@ export default function SEO({
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content={String(ogImageDimensions?.width ?? 1200)} />
+      <meta property="og:image:height" content={String(ogImageDimensions?.height ?? 630)} />
       <meta property="og:site_name" content={SITE_NAME} />
       <meta property="og:locale" content={ogLocale} />
       

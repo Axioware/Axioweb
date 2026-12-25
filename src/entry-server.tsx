@@ -36,7 +36,9 @@ export function getPrerenderRoutes(sitemapUrls: string[] = []) {
     `/blog/${post.id}`,
     ...(post.legacyIds ?? []).map((legacyId) => `/blog/${legacyId}`),
   ]);
-  const caseStudyRoutes = featuredCaseStudies.map((study) => `/case-studies/${study.slug}`);
+  const caseStudyRoutes = featuredCaseStudies.flatMap(({ slug, aliases = [] }) =>
+    [slug, ...aliases].map((path) => `/case-studies/${path}`),
+  );
 
   return [...new Set([
     ...staticRoutes,

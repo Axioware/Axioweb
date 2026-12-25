@@ -24,9 +24,14 @@ export interface HomepageCaseStudy {
   conversations?: CaseStudyScreenshot[];
 }
 
+export const alignLifeBookingMetrics = {
+  total: { value: "67", label: "Appointments booked" },
+  afterHours: { value: "29", label: "Booked after hours" },
+};
+
 // Add only authorised branding and anonymised screenshots, with their original dimensions.
 export const alignLifeCaseStudy: HomepageCaseStudy = {
-  slug: "alignlife-chiropractic",
+  slug: "alignlife",
   client: "AlignLife Chiropractic",
   logo: {
     src: "/images/case-studies/alignlife/logo.webp",
@@ -39,8 +44,8 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
   description:
     "The system handles routine patient messages and manages bookings, rescheduling and cancellations through AlignLife’s existing practice management software.",
   metrics: [
-    { value: "311", label: "AI-handled messages in 30 days" },
-    { value: "~15 hours", label: "Reported staff time saved per week" },
+    alignLifeBookingMetrics.total,
+    alignLifeBookingMetrics.afterHours,
   ],
   dashboardHeading: "Patient communication, managed automatically.",
   capabilities: [
@@ -54,10 +59,10 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
       id: "activity",
       title: "Messaging activity",
       image: {
-        src: "/images/case-studies/alignlife/dashboard-activity.png",
-        alt: "Dashboard showing 311 messages sent by AI, 275 missed appointment reminders sent, 67 appointments scheduled, and charts of incoming and outgoing SMS.",
-        width: 2145,
-        height: 1681,
+        src: "/images/case-studies/alignlife/dashboard-bookings.png",
+        alt: "Dashboard showing 67 appointments booked, including 29 after hours, plus 311 messages sent by AI and 275 missed-appointment reminders.",
+        width: 3090,
+        height: 1624,
       },
     },
     {

@@ -13,9 +13,10 @@ interface CaseStudyScreenshotProps {
   screenshot: Screenshot;
   kind: "dashboard" | "conversation";
   onOpenChange?: (open: boolean) => void;
+  previewClassName?: string;
 }
 
-export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange }: CaseStudyScreenshotProps) {
+export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange, previewClassName }: CaseStudyScreenshotProps) {
   const { title, image } = screenshot;
   const isDashboard = kind === "dashboard";
 
@@ -44,7 +45,7 @@ export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange }: 
           )}
           aria-label={`Enlarge screenshot: ${title}`}
         >
-          <img {...image} loading="lazy" className={cn("block h-auto w-full", isDashboard && "rounded-lg")} />
+          <img {...image} loading="lazy" className={cn("block h-auto w-full", isDashboard && "rounded-lg", previewClassName)} />
           <span className={cn(
             "absolute right-2 flex items-center justify-center rounded-full bg-white text-primary shadow-soft group-hover:bg-secondary",
             isDashboard ? "top-2 size-8" : "bottom-3 size-10",

@@ -23,7 +23,11 @@ export default function CaseStudyCard({ study, showVideoReview = false }: CaseSt
   return (
     <article className="h-full overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm flex flex-col">
       <div className="p-4 pb-0">
-        <FlowDiagram nodes={study.flow} />
+        {study.hero.preview?.image ? (
+          <img {...study.hero.preview.image} loading="lazy" className="aspect-video w-full rounded-xl object-cover object-top" />
+        ) : (
+          <FlowDiagram nodes={study.flow} />
+        )}
       </div>
       <div className="p-6 flex flex-col flex-1">
         <p className="text-sm font-medium text-accent mb-3">{study.clientLabel}</p>
