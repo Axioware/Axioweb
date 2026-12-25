@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { ArrowRight, CalendarCheck, Check, Headset, Phone, Settings, RefreshCcw, Send, BellRing } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";

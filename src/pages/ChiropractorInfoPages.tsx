@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import {
   ArrowRight,
   CalendarCheck,
@@ -9,7 +9,7 @@ import {
   UserRoundPlus,
 } from "lucide-react";
 import Layout from "@/components/Layout";
-import SEO, { generateFAQSchema } from "@/components/SEO";
+import SEO from "@/components/SEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -258,7 +258,6 @@ export function ReceptionistFAQ() {
         title="AI Receptionist FAQ"
         description="Answers to common questions about Axioware’s AI receptionists, including calls, bookings, integrations, setup and support."
         canonical="/faq"
-        structuredData={generateFAQSchema(receptionistFaqs)}
       />
       <PageIntro
         eyebrow="Frequently asked questions"

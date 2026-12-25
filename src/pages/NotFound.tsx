@@ -1,5 +1,5 @@
 import { ArrowRight, Home } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ export default function NotFound() {
       <SEO
         title="Page not found"
         description="We couldn’t find this page. Return to the Axioware homepage or browse our case studies."
-        canonical="/404.html"
+        canonical={null}
         noIndex
       />
       <section aria-labelledby="not-found-heading" className="flex min-h-[calc(100svh-8rem)] items-center bg-primary-dark py-14 text-center text-white md:min-h-[calc(100svh-5rem)] md:py-20">

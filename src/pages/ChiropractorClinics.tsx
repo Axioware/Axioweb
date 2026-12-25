@@ -1,5 +1,6 @@
 import { useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useLocation } from "react-router-dom";
 import { ArrowRight, BellRing, CalendarCheck, Headphones, MessageCircle, Phone, RefreshCcw, UserRoundCheck, Users } from "lucide-react";
 import Layout from "@/components/Layout";
 import ElisVoiceDemo from "@/components/ElisVoiceDemo";
@@ -7,7 +8,7 @@ import FeaturedCaseStudy from "@/components/case-studies/FeaturedCaseStudy";
 import MissedVisitTranscript from "@/components/case-studies/MissedVisitTranscript";
 import { HeroIntegrationStrip, PracticeIntegrationsSection } from "@/components/PracticeIntegrations";
 import RevenueLossSection from "@/components/RevenueLossSection";
-import SEO, { generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { alignLifeCaseStudy } from "@/data/homepageCaseStudy";
@@ -86,7 +87,6 @@ export default function ChiropractorClinics() {
         structuredData={{
           "@graph": [
             generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: "AI Receptionist for Chiropractors", url: pagePath }]),
-            generateFAQSchema(faqs),
           ],
         }}
       />

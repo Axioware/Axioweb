@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { ReactNode, useState, useEffect } from "react";
+import { ReactNode, Suspense, useState, useEffect } from "react";
 import PageLoader from "./PageLoader";
 import { useIsInitialPrerender } from "@/contexts/PrerenderContext";
 
@@ -57,7 +57,7 @@ export default function PageTransition({ children }: PageTransitionProps) {
         animate={isLoading ? "initial" : "animate"}
         exit="exit"
       >
-        {children}
+        <Suspense fallback={isLoading ? null : <PageLoader />}>{children}</Suspense>
       </motion.div>
     </>
   );

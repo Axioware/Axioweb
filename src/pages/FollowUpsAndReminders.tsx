@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import {
   ArrowRight,
   BellRing,
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
-import SEO, { generateFAQSchema } from "@/components/SEO";
+import SEO from "@/components/SEO";
 import IPhoneMockup from "@/components/IPhoneMockup";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,6 @@ export default function FollowUpsAndReminders() {
         description="Reduce no-shows and recover missed enquiries with appointment reminders and the receptionist lifecycle."
         keywords="ai receptionist, ai phone receptionist, ai answering service, ai voicemail, ai appointment setter, ai calling agent"
         canonical="/follow-ups-and-reminders"
-        structuredData={generateFAQSchema(faqs)}
       />
 
       <section className="relative flex min-h-[440px] items-center overflow-hidden py-16">

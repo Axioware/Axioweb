@@ -34,6 +34,8 @@ export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange, pr
     );
   }
 
+  const { srcSet, ...fullImage } = image;
+
   return (
     <Dialog onOpenChange={onOpenChange}>
       <DialogTrigger asChild>
@@ -45,7 +47,7 @@ export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange, pr
           )}
           aria-label={`Enlarge screenshot: ${title}`}
         >
-          <img {...image} loading="lazy" className={cn("block h-auto w-full", isDashboard && "rounded-lg", previewClassName)} />
+          <img {...fullImage} srcSet={srcSet} sizes={srcSet ? "(min-width: 1024px) 580px, calc(100vw - 80px)" : undefined} loading="lazy" decoding="async" className={cn("block h-auto w-full", isDashboard && "rounded-lg", previewClassName)} />
           <span className={cn(
             "absolute right-2 flex items-center justify-center rounded-full bg-white text-primary shadow-soft group-hover:bg-secondary",
             isDashboard ? "top-2 size-8" : "bottom-3 size-10",
@@ -64,7 +66,7 @@ export default function CaseStudyScreenshot({ screenshot, kind, onOpenChange, pr
         <DialogTitle className="pr-8 font-display text-primary-dark">{title}</DialogTitle>
         <DialogDescription className="sr-only">{image.alt}</DialogDescription>
         <div className="max-h-[calc(100dvh_-_10rem)] overflow-auto rounded-lg bg-secondary/50">
-          <img {...image} alt="" className="mx-auto block h-auto max-w-full" />
+          <img {...fullImage} alt="" className="mx-auto block h-auto max-w-full" />
         </div>
         <a href={image.src} target="_blank" rel="noreferrer" className="justify-self-start rounded-sm text-sm font-semibold text-primary underline underline-offset-4">
           Open full-size image <span className="sr-only">(opens in a new tab)</span>

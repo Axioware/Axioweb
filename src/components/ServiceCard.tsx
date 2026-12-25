@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { ArrowRight } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 

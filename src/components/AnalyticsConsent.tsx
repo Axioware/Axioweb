@@ -127,7 +127,7 @@ export default function AnalyticsConsent() {
       </h2>
       <p id="cookie-preferences-description" className="mt-2 text-sm leading-relaxed text-muted-foreground">
         Choose whether to allow optional analytics and marketing tags. You can change your choices at any time.
-        <a href="/privacy" className="ml-1 text-accent underline underline-offset-2">Read the Privacy Policy.</a>
+        <a href="/privacy/" className="ml-1 text-accent underline underline-offset-2">Read the Privacy Policy.</a>
       </p>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">

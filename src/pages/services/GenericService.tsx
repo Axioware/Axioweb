@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
-import { Link, useParams } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useParams } from "react-router-dom";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import SectionHeading from "@/components/SectionHeading";
@@ -29,7 +30,7 @@ import {
   Bell,
   ShieldCheck,
 } from "lucide-react";
-import SEO, { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO, { generateServiceSchema, generateBreadcrumbSchema } from "@/components/SEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import NotFound from "@/pages/NotFound";
 import { useBookCallHref } from "@/lib/booking";
@@ -248,7 +249,6 @@ export default function GenericService() {
               { name: "Services", url: "/services" },
               { name: service.title, url: `/services/${slug}` },
             ]),
-            generateFAQSchema(serviceFAQs),
           ],
         }}
       />

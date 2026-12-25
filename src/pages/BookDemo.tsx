@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useLocation } from "react-router-dom";
 import { CalendarDays } from "lucide-react";
 import Layout from "@/components/Layout";
 import SEO from "@/components/SEO";

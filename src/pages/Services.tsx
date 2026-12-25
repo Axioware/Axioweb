@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import { Button } from "@/components/ui/button";
@@ -118,7 +118,11 @@ export default function Services() {
           />
 
           {isMobile ? <MobileServiceGrid /> : <ServiceSelector />}
-          <p className="mt-10 text-center text-sm text-muted-foreground">
+          <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm font-semibold text-primary">
+            <Link to="/services/voice-agents" className="hover:underline">Explore AI voice agents</Link>
+            <Link to="/services/chatbots" className="hover:underline">Explore AI chatbots</Link>
+          </div>
+          <p className="mt-6 text-center text-sm text-muted-foreground">
             Need a website to go with it? We build sites that plug straight into these systems.
           </p>
         </div>

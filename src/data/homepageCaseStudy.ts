@@ -3,6 +3,7 @@ export interface CaseStudyImage {
   alt: string;
   width: number;
   height: number;
+  srcSet?: string;
 }
 
 export interface CaseStudyScreenshot {
@@ -60,6 +61,7 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
       title: "Messaging activity",
       image: {
         src: "/images/case-studies/alignlife/dashboard-bookings.png",
+        srcSet: "/images/case-studies/alignlife/dashboard-bookings-640.webp 640w, /images/case-studies/alignlife/dashboard-bookings-1280.webp 1280w",
         alt: "Dashboard showing 67 appointments booked, including 29 after hours, plus 311 messages sent by AI and 275 missed-appointment reminders.",
         width: 3090,
         height: 1624,
@@ -70,6 +72,7 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
       title: "Enquiries and coverage",
       image: {
         src: "/images/case-studies/alignlife/dashboard-enquiries.png",
+        srcSet: "/images/case-studies/alignlife/dashboard-enquiries-640.webp 640w, /images/case-studies/alignlife/dashboard-enquiries-1280.webp 1280w",
         alt: "Dashboard showing 569 patient enquiries by category and a response coverage chart for 438 enquiries, with 71% receiving an AI reply and 29% needing team follow-up.",
         width: 1879,
         height: 1481,
@@ -80,6 +83,7 @@ export const alignLifeCaseStudy: HomepageCaseStudy = {
       title: "Completed actions",
       image: {
         src: "/images/case-studies/alignlife/dashboard-actions.png",
+        srcSet: "/images/case-studies/alignlife/dashboard-actions-640.webp 640w, /images/case-studies/alignlife/dashboard-actions-1280.webp 1280w",
         alt: "Dashboard bar chart comparing cancellations, reschedules, and appointments scheduled by the AI.",
         width: 2309,
         height: 771,

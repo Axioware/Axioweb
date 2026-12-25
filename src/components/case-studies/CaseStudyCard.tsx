@@ -1,5 +1,5 @@
 import { ArrowRight, Play } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import type { CaseStudy, ServiceSlug } from "@/data/caseStudies";
 import FlowDiagram from "./FlowDiagram";

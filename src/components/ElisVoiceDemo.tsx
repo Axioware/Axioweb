@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, AudioLines, CalendarClock, CalendarPlus, CalendarRange, MessageCircle, Mic, MicOff, Phone, PhoneOff } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import { useElisCall } from "@/hooks/useElisCall";
 import { elisDemoSectionId, trackElisEvent } from "@/lib/elisDemo";

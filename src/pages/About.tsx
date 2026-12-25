@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
 import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import TeamProfile from "@/components/about/TeamProfile";

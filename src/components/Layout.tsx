@@ -5,7 +5,7 @@ import Footer from "./Footer";
   /*import ChatbotButton from "./ChatbotButton";*/
 }
 import ScrollToTop from "./ScrollToTop";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { useBookCallHref } from "@/lib/booking";
 
 interface LayoutProps {

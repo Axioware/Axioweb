@@ -1,4 +1,5 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import Layout from "@/components/Layout";
 import SEO, { generateArticleSchema, generateBreadcrumbSchema } from "@/components/SEO";
@@ -31,7 +32,7 @@ export default function BlogArticle() {
   const post = id ? getPostById(id) : undefined;
   
   if (!post) {
-    return <Navigate to="/blog" replace />;
+    return <Navigate to="/blog/" replace />;
   }
 
   const relatedPosts = getRelatedPosts(post.id, post.category);
@@ -109,7 +110,7 @@ export default function BlogArticle() {
           >
             <Link to="/" className="hover:text-accent transition-colors">Home</Link>
             <ChevronRight className="w-4 h-4" />
-            <Link to="/blog" className="hover:text-accent transition-colors">Blog</Link>
+            <Link to="/blog/" className="hover:text-accent transition-colors">Blog</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-foreground/70 truncate max-w-[200px]">{post.title}</span>
           </motion.nav>
@@ -423,7 +424,7 @@ export default function BlogArticle() {
                   Related Articles
                 </h2>
                 <Button asChild variant="ghost" className="hidden sm:flex">
-                  <Link to="/blog" className="group">
+                  <Link to="/blog/" className="group">
                     View All
                     <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" />
                   </Link>
@@ -483,7 +484,7 @@ export default function BlogArticle() {
         <div className="container-custom">
           <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
             <Button asChild variant="outline" size="lg">
-              <Link to="/blog" className="group">
+              <Link to="/blog/" className="group">
                 <ArrowLeft className="w-4 h-4 mr-2 transition-transform group-hover:-translate-x-1" />
                 Back to Blog
               </Link>

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import SectionHeading from "./SectionHeading";
 import ParallaxImage from "./ParallaxImage";
 import { Button } from "./ui/button";

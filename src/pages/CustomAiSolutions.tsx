@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowRight, CheckCircle2, Cpu, Database, FileText, Inbox, ListChecks, Plug, ShieldCheck } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useLocation } from "react-router-dom";
 import Layout from "@/components/Layout";
-import SEO, { generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import CaseStudyScreenshot from "@/components/case-studies/CaseStudyScreenshot";
 import WorkflowShowcase from "@/components/custom-ai/WorkflowShowcase";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -87,7 +88,6 @@ export default function CustomAiSolutions() {
         structuredData={{
           "@graph": [
             generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: label, url: href }]),
-            generateFAQSchema(customAiFaqs),
           ],
         }}
       />
@@ -125,6 +125,9 @@ export default function CustomAiSolutions() {
               </li>
             ))}
           </ul>
+          <Link to="/services" className="inline-flex min-h-11 items-center gap-2 font-semibold text-primary hover:underline">
+            Browse all AI services <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
         </div>
       </section>
 

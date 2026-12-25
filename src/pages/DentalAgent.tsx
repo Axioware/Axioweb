@@ -1,7 +1,8 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
+import SEO from "@/components/SEO";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Phone, MessageSquare, Clock, ShieldCheck, CheckCircle, XCircle, Bell, Search, Stethoscope, Users, TrendingUp, DollarSign, Headphones, Star, PhoneOff, AlertTriangle, Zap, Shield, BarChart3, Loader2, Mic } from "lucide-react";
@@ -207,6 +208,12 @@ export default function DentalAgent() {
 
   return (
     <Layout>
+      <SEO
+        title="Remi Dental Receptionist Demo"
+        description="Try a live AI receptionist demo using sample dental clinic data."
+        canonical="/dental-agent"
+        noIndex
+      />
       {/* Hero Section */}
       <section className="relative min-h-screen pt-20 pb-12 flex items-center justify-center overflow-hidden">
         <AnimatedHeroBackground />

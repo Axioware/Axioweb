@@ -2,7 +2,8 @@ import { Bell, Linkedin, MessageSquare, Mic, PhoneCall, Target, Workflow, type L
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import ServiceCard from "@/components/ServiceCard";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useLocation } from "react-router-dom";
 
 export interface ServicePageExpansionData {
   overview: {

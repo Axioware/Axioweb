@@ -1,6 +1,6 @@
 import { receptionistFaqs as faqs } from "@/data/receptionistFaqs";
 import { lazy, Suspense, useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import {
   ArrowRight,
   CalendarCheck,
@@ -17,7 +17,7 @@ import {
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import ElisVoiceDemo from "@/components/ElisVoiceDemo";
-import SEO, { generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO from "@/components/SEO";
 import { HeroIntegrationStrip, PracticeIntegrationsSection } from "@/components/PracticeIntegrations";
 import RevenueLossSection from "@/components/RevenueLossSection";
 import WhyAxioware from "@/components/WhyAxioware";
@@ -118,13 +118,6 @@ export default function Index() {
         description="The AI receptionist handles calls and messages 24/7, helps book appointments, and sends reminders and follow-ups that fill your schedule."
         keywords="ai receptionist, ai phone receptionist, ai answering service, ai phone answering service, ai call answering service, ai voice agent, ai phone agent, ai appointment setter, ai voicemail, ai calling agent, ai call agent, ai phone caller"
         canonical="/"
-        structuredData={{
-          "@graph": [
-            generateBreadcrumbSchema([{ name: "Home", url: "/" }]),
-            generateFAQSchema(faqs),
-            { "@type": "Organization", name: "Axioware", url: "https://axioware.tech" },
-          ],
-        }}
       />
 
       <section ref={heroRef} className="relative flex min-h-[calc(100svh-4rem)] items-center overflow-hidden py-16 md:min-h-[calc(100svh-5rem)] md:py-20">

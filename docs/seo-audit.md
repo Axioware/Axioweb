@@ -52,3 +52,23 @@ Start with smaller logo files sized for their display and retina requirements, r
 1. Confirm access to the `axioware.tech` Domain property. A Google verification TXT record exists in DNS. The HTML verification tag in the source template is inside the block replaced during prerendering and is absent from the served homepage. If the current owner uses HTML-tag verification, preserve the tag during rendering or verify through DNS. [Search Console ownership verification](https://support.google.com/webmasters/answer/9008080)
 2. Submit the refreshed sitemap once both case pages return 200 directly at their canonical URLs. Check Page indexing and inspect the homepage, industry pages, both case studies and any newly included service pages. Compare the declared canonical with the Google-selected canonical when Google has crawled the URL. [URL Inspection](https://support.google.com/webmasters/answer/9012289) · [Sitemaps report](https://support.google.com/webmasters/answer/7451001)
 3. Review mobile Core Web Vitals after the performance work. Track the affected URL groups and use repeatable lab tests for new pages that lack field data. [Core Web Vitals report](https://support.google.com/webmasters/answer/9205520)
+
+## Release follow-up
+
+Both new case-study pages now return HTTP 200 in production. The next build uses the apex host and the existing trailing-slash convention, generates the sitemap from 26 published canonical routes, and keeps the blog and standalone dental demo out of that sitemap. The blog still needs an editorial decision before indexing. The dental solution page remains indexable.
+
+### Permanent redirects to configure at the edge
+
+Use HTTP 301 and preserve the query string. Match each legacy path with and without its trailing slash on both apex and www. Give these rules priority over the general www redirect. The existing slash redirect can continue to serve current apex page paths. [Cloudflare redirect settings](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/settings/)
+
+| Legacy path | Destination on `https://axioware.tech` |
+| --- | --- |
+| `/case-studies/alignlife-chiropractic` | `/case-studies/alignlife/` |
+| `/portfolio` | `/case-studies/` |
+| `/custom-ai-workflows` | `/custom-ai-solutions/` |
+| `/ai-receptionist-for-dental-clinics` | `/ai-receptionist-for-dentists/` |
+| `/book-consultation` | `/book-demo/` |
+
+For the www rule, match `http.host eq "www.axioware.tech"`, use the dynamic target `concat("https://axioware.tech", http.request.uri.path)` and preserve the query string. Check the www homepage, a nested URL with a query string, and each legacy variant after activation. Requests for retired or unknown pages should still end in HTTP 404. [Cloudflare dashboard instructions](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/)
+
+After the new build is deployed, fetch `/sitemap.xml` and spot-check that the listed pages return 200 directly. Submit that sitemap in Search Console and inspect both case-study URLs.

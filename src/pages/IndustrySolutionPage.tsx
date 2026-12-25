@@ -1,8 +1,8 @@
 import { ArrowDown, ArrowRight, CalendarCheck, ChevronRight, Instagram, MessageCircle, MessageSquare, Phone } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
 import RevenueLossSection from "@/components/RevenueLossSection";
-import SEO, { generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { industrySolutions } from "@/data/industrySolutions";
@@ -94,7 +94,6 @@ export default function IndustrySolutionPage({ industry }: { industry: Industry 
         structuredData={{
           "@graph": [
             generateBreadcrumbSchema([{ name: "Home", url: "/" }, { name: label, url: href }]),
-            generateFAQSchema(faqs),
           ],
         }}
       />

@@ -1,11 +1,12 @@
 import { Helmet } from "react-helmet-async";
+import { pageUrl, siteOrigin } from "@/lib/siteUrls";
 
 interface SEOProps {
   title?: string;
   titleIsComplete?: boolean;
   description?: string;
   keywords?: string;
-  canonical?: string;
+  canonical?: string | null;
   ogImage?: string;
   ogImageDimensions?: { width: number; height: number };
   ogType?: "website" | "article" | "product";
@@ -25,7 +26,6 @@ interface SEOProps {
 const DEFAULT_TITLE = "Axioware | Chiropractic AI Receptionist";
 const DEFAULT_DESCRIPTION = "Remi answers new-patient calls, handles common questions, and helps chiropractic clinics book visits when the front desk is busy or closed.";
 const SITE_NAME = "Axioware";
-const BASE_URL = "https://axioware.tech";
 const DEFAULT_OG_IMAGE = "https://axioware.tech/og-image.webp";
 
 export default function SEO({
@@ -44,9 +44,9 @@ export default function SEO({
   article,
 }: SEOProps) {
   const fullTitle = title
-    ? titleIsComplete ? title : `${title} | ${SITE_NAME}`
+    ? titleIsComplete || title.endsWith(` | ${SITE_NAME}`) ? title : `${title} | ${SITE_NAME}`
     : DEFAULT_TITLE;
-  const canonicalUrl = canonical ? `${BASE_URL}${canonical}` : BASE_URL;
+  const canonicalUrl = canonical === null ? undefined : pageUrl(canonical ?? "/");
 
   return (
     <Helmet>
@@ -61,11 +61,11 @@ export default function SEO({
       <meta name="bingbot" content={noIndex ? "noindex, nofollow" : "index, follow"} />
       
       {/* Canonical */}
-      <link rel="canonical" href={canonicalUrl} />
+      {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
       
       {/* Open Graph / Facebook */}
       <meta property="og:type" content={ogType} />
-      <meta property="og:url" content={canonicalUrl} />
+      {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={ogImage} />
@@ -87,7 +87,7 @@ export default function SEO({
       
       {/* Twitter */}
       <meta name="twitter:card" content={twitterCard} />
-      <meta name="twitter:url" content={canonicalUrl} />
+      {canonicalUrl && <meta name="twitter:url" content={canonicalUrl} />}
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
@@ -120,13 +120,11 @@ export const generateServiceSchema = (service: {
   "@type": "Service",
   serviceType: service.name,
   provider: {
-    "@type": "Organization",
-    name: "Axioware",
-    url: BASE_URL,
+    "@id": `${siteOrigin}/#organization`,
   },
   name: service.name,
   description: service.description,
-  url: service.url,
+  url: service.url.startsWith(siteOrigin) ? pageUrl(service.url.slice(siteOrigin.length)) : service.url,
 });
 
 export const generateBreadcrumbSchema = (items: { name: string; url: string }[]) => ({
@@ -136,7 +134,7 @@ export const generateBreadcrumbSchema = (items: { name: string; url: string }[])
     "@type": "ListItem",
     position: index + 1,
     name: item.name,
-    item: `${BASE_URL}${item.url}`,
+    item: pageUrl(item.url),
   })),
 });
 
@@ -154,7 +152,7 @@ export const generateArticleSchema = (article: {
   headline: article.title,
   description: article.description,
   image: article.image || DEFAULT_OG_IMAGE,
-  url: `${BASE_URL}${article.url}`,
+  url: pageUrl(article.url),
   datePublished: article.publishedTime,
   dateModified: article.modifiedTime || article.publishedTime,
   author: {
@@ -166,43 +164,7 @@ export const generateArticleSchema = (article: {
     name: "Axioware",
     logo: {
       "@type": "ImageObject",
-      url: `${BASE_URL}/favicon.ico`,
+      url: `${siteOrigin}/favicon.webp`,
     },
-  },
-});
-
-export const generateFAQSchema = (faqs: { question: string; answer: string }[]) => ({
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faqs.map((faq) => ({
-    "@type": "Question",
-    name: faq.question,
-    acceptedAnswer: {
-      "@type": "Answer",
-      text: faq.answer,
-    },
-  })),
-});
-
-export const generateLocalBusinessSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  name: "Axioware",
-  description: DEFAULT_DESCRIPTION,
-  url: BASE_URL,
-  telephone: "+92-325-8988683",
-  email: "business@axioware.tech",
-  address: {
-    "@type": "PostalAddress",
-    addressLocality: "Karachi",
-    addressRegion: "Sindh",
-    addressCountry: "PK",
-  },
-  priceRange: "$$",
-  openingHoursSpecification: {
-    "@type": "OpeningHoursSpecification",
-    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    opens: "09:00",
-    closes: "18:00",
   },
 });

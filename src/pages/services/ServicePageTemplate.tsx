@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
@@ -6,7 +6,7 @@ import CTASection from "@/components/CTASection";
 import VoiceAgentDemo from "@/components/VoiceAgentDemo";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import SEO, { generateBreadcrumbSchema, generateFAQSchema, generateServiceSchema } from "@/components/SEO";
+import SEO, { generateBreadcrumbSchema, generateServiceSchema } from "@/components/SEO";
 import ServicePageExpansion, { type ServicePageExpansionData } from "@/components/services/ServicePageExpansion";
 import RelatedWorkSection from "@/components/case-studies/RelatedWorkSection";
 import type { ServiceSlug } from "@/data/caseStudies";
@@ -564,6 +564,10 @@ const processSteps = [
   { title: "It goes live and we keep improving it.", description: "We watch how it performs and adjust it every month." },
 ];
 
+export function ServicePage({ slug }: { slug: string }) {
+  return <ServicePageTemplate service={servicePages[slug]} />;
+}
+
 export default function ServicePageTemplate({ service }: { service: ServicePageContent }) {
   const canonical = `/services/${service.slug}`;
   const bookingHref = useBookCallHref();
@@ -581,7 +585,6 @@ export default function ServicePageTemplate({ service }: { service: ServicePageC
               { name: "Home", url: "/" },
               { name: service.label, url: canonical },
             ]),
-            generateFAQSchema(service.expansion?.faqs ?? service.faqs),
           ],
         }}
       />

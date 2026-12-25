@@ -1,5 +1,5 @@
 import { ArrowRight, HeartPulse, LifeBuoy, Plug, SlidersHorizontal, UserRoundCheck } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 
 const reasons = [
   {
@@ -38,7 +38,7 @@ export default function WhyAxioware() {
             Why Axioware?
           </h2>
           <Link to="/about" className="group inline-flex max-w-full items-center gap-3 rounded-xl px-1 py-1 text-primary hover:underline">
-            <img src="/images/founder-abdulrauf.png" alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-full object-cover object-top" />
+            <img src="/images/founder-abdulrauf-avatar.webp" alt="" width={44} height={44} loading="lazy" className="size-11 shrink-0 rounded-full object-cover object-top" />
             <span className="text-sm">
               <span className="block font-semibold">AbdulRauf Siddiqui</span>
               <span className="block text-muted-foreground">Founder and CEO</span>

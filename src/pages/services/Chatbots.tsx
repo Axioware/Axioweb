@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import Layout from "@/components/Layout";
 import AnimatedHeroBackground from "@/components/AnimatedHeroBackground";
 import IPhoneMockup from "@/components/IPhoneMockup";
@@ -21,7 +21,7 @@ import {
   MessageCircle,
   Headphones
 } from "lucide-react";
-import SEO, { generateServiceSchema, generateBreadcrumbSchema, generateFAQSchema } from "@/components/SEO";
+import SEO, { generateServiceSchema, generateBreadcrumbSchema } from "@/components/SEO";
 import { useBookCallHref } from "@/lib/booking";
 
 const chatbotFAQs = [
@@ -110,7 +110,6 @@ export default function ChatbotsService() {
         { name: "Services", url: "/services" },
         { name: "AI Chatbots", url: "/services/chatbots" },
       ]),
-      generateFAQSchema(chatbotFAQs),
     ]
   };
 

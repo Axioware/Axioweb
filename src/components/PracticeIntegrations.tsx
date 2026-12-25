@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowRight, CalendarCheck, CalendarClock, ClipboardList, Plug, UserRoundSearch } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import { practiceIntegrations } from "@/data/practiceIntegrations";
 import { cn } from "@/lib/utils";

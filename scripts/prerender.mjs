@@ -4,10 +4,7 @@ import path from "node:path";
 
 const root = process.cwd();
 const outputDir = path.join(root, "dist");
-const sitemap = await readFile(path.join(root, "public/sitemap.xml"), "utf8");
 const assetManifest = JSON.parse(await readFile(path.join(outputDir, ".vite/manifest.json"), "utf8"));
-const sitemapUrls = [...sitemap.matchAll(/<loc>https:\/\/axioware\.tech([^<]*)<\/loc>/g)]
-  .map((match) => match[1] || "/");
 
 const vite = await createServer({
   configFile: path.join(root, "vite.config.ts"),
@@ -19,8 +16,9 @@ const vite = await createServer({
 });
 
 try {
-  const { getPrerenderRoutes, renderRoute } = await vite.ssrLoadModule("/src/entry-server.tsx");
-  const routes = getPrerenderRoutes(sitemapUrls);
+  const { getPrerenderRoutes, getSitemapUrls, renderRoute } = await vite.ssrLoadModule("/src/entry-server.tsx");
+  const routes = getPrerenderRoutes();
+  const sitemapUrls = getSitemapUrls();
   const template = await readFile(path.join(outputDir, "index.html"), "utf8");
   const metaStart = "<!-- AXIO_PAGE_HEAD_START -->";
   const metaEnd = "<!-- AXIO_PAGE_HEAD_END -->";
@@ -39,6 +37,15 @@ try {
   async function writePage(route, destination) {
     const { html, helmet } = renderRoute(route);
     if (!helmet) throw new Error(`No metadata was rendered for ${route}`);
+
+    const sitemapUrl = sitemapUrls.get(route);
+    if (sitemapUrl) {
+      const canonical = helmet.link?.toComponent().find((link) => link.props.rel === "canonical");
+      const robots = helmet.meta?.toComponent().find((meta) => meta.props.name === "robots");
+      if (canonical?.props.href !== sitemapUrl || /\bnoindex\b/i.test(robots?.props.content ?? "")) {
+        throw new Error(`Sitemap route must have an indexable self-canonical: ${route}`);
+      }
+    }
 
     const pageHead = [
       helmet.title?.toString(),
@@ -75,6 +82,14 @@ try {
   }
 
   await writePage("/__not_found__", path.join(outputDir, "404.html"));
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...Array.from(sitemapUrls.values(), (url) => `  <url><loc>${url}</loc></url>`),
+    "</urlset>",
+    "",
+  ].join("\n");
+  await writeFile(path.join(outputDir, "sitemap.xml"), sitemap);
   console.log(`Prerendered ${renderedCount} pages, including the 404 document.`);
 } finally {
   await vite.close();

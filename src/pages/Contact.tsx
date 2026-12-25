@@ -13,7 +13,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
-import SEO, { generateBreadcrumbSchema, generateLocalBusinessSchema } from "@/components/SEO";
+import SEO, { generateBreadcrumbSchema } from "@/components/SEO";
 import { trackAnalyticsEvent } from "@/lib/analytics";
 
 const contactSchema = z.object({
@@ -113,12 +113,16 @@ export default function Contact() {
         title="Contact Us - Get in Touch"
         description="Contact Axioware about AI receptionists, lead follow-up, LinkedIn outreach, or workflow setup for your service business."
         canonical="/contact"
-        structuredData={generateLocalBusinessSchema()}
+        structuredData={generateBreadcrumbSchema([
+          { name: "Home", url: "/" },
+          { name: "Contact", url: "/contact" },
+        ])}
       />
       {/* Hero */}
       <section className="page-hero" id={!calendarSrc ? "book" : undefined}>
         <div className="container-custom relative z-10">
           <SectionHeading
+            headingLevel="h1"
             badge="Contact Us"
             title="Book a 15-minute call"
             subtitle="Pick a time that suits you. If you would rather write to us, use the form below."

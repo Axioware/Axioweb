@@ -1,4 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "@/components/SiteLink";
+import { useLocation } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Mail, Phone, Linkedin, Facebook, Instagram } from "lucide-react";
 import logoWhite from "@/assets/axioware-logo-white.webp";
